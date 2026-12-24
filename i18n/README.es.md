@@ -3,7 +3,7 @@
 <p align="center">138 componentes de React pensados en torno a pequeñas interacciones. Míralos todos en <a href="https://delulu-ui.com/es">delulu-ui.com</a>.</p>
 
 <p align="center">
-  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?logo=github" alt="GitHub stars"></a>
+  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
