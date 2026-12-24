@@ -2,6 +2,23 @@
 
 138 React components built around small interactions. See them all at [delulu-ui.com](https://delulu-ui.com).
 
+<p>
+  <a href="#install"><img src="media/badges/react.svg" height="24" alt="React 19"></a>
+  <a href="#install"><img src="media/badges/tailwind.svg" height="24" alt="Tailwind CSS 4"></a>
+  <a href="#install"><img src="media/badges/typescript.svg" height="24" alt="TypeScript"></a>
+  <a href="LICENSE"><img src="media/badges/license.svg" height="24" alt="MIT"></a>
+</p>
+<p>
+  <a href="README.md"><img src="media/badges/en-on.svg" height="24" alt="English"></a>
+  <a href="i18n/README.zh.md"><img src="media/badges/zh.svg" height="24" alt="简体中文"></a>
+  <a href="i18n/README.es.md"><img src="media/badges/es.svg" height="24" alt="Español"></a>
+  <a href="i18n/README.ja.md"><img src="media/badges/ja.svg" height="24" alt="日本語"></a>
+  <a href="i18n/README.ko.md"><img src="media/badges/ko.svg" height="24" alt="한국어"></a>
+  <a href="i18n/README.de.md"><img src="media/badges/de.svg" height="24" alt="Deutsch"></a>
+  <a href="i18n/README.fr.md"><img src="media/badges/fr.svg" height="24" alt="Français"></a>
+  <a href="i18n/README.pt.md"><img src="media/badges/pt.svg" height="24" alt="Português"></a>
+</p>
+
 <p align="center"><a
   href="https://delulu-ui.com/c/pocket-wallet"><img src="media/pocket-wallet.gif" width="274" alt="Pocket Wallet"></a><a
   href="https://delulu-ui.com/c/fold-player"><img src="media/fold-player.gif" width="274" alt="Fold Player"></a><a
