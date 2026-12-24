@@ -1,22 +1,24 @@
-# delulu-ui
+<h1 align="center">delulu-ui</h1>
 
-小さなインタラクションを軸にした 138 の React コンポーネントです。すべて [delulu-ui.com](https://delulu-ui.com/ja) で見られます。
+<p align="center">小さなインタラクションを軸にした 138 の React コンポーネントです。すべて <a href="https://delulu-ui.com/ja">delulu-ui.com</a> で見られます。</p>
 
-<p>
-  <a href="#インストール"><img src="../media/badges/react.svg" height="24" alt="React 19"></a>
-  <a href="#インストール"><img src="../media/badges/tailwind.svg" height="24" alt="Tailwind CSS 4"></a>
-  <a href="#インストール"><img src="../media/badges/typescript.svg" height="24" alt="TypeScript"></a>
-  <a href="../LICENSE"><img src="../media/badges/license.svg" height="24" alt="MIT"></a>
+<p align="center">
+  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?logo=github" alt="GitHub stars"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
+  <a href="#インストール"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
+  <a href="#インストール"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
+  <a href="#インストール"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
 </p>
-<p>
-  <a href="../README.md"><img src="../media/badges/en.svg" height="24" alt="English"></a>
-  <a href="README.zh.md"><img src="../media/badges/zh.svg" height="24" alt="简体中文"></a>
-  <a href="README.es.md"><img src="../media/badges/es.svg" height="24" alt="Español"></a>
-  <a href="README.ja.md"><img src="../media/badges/ja-on.svg" height="24" alt="日本語"></a>
-  <a href="README.ko.md"><img src="../media/badges/ko.svg" height="24" alt="한국어"></a>
-  <a href="README.de.md"><img src="../media/badges/de.svg" height="24" alt="Deutsch"></a>
-  <a href="README.fr.md"><img src="../media/badges/fr.svg" height="24" alt="Français"></a>
-  <a href="README.pt.md"><img src="../media/badges/pt.svg" height="24" alt="Português"></a>
+
+<p align="center">
+  <a href="../README.md">English</a> |
+  <a href="README.zh-CN.md">简体中文</a> |
+  <b>日本語</b> |
+  <a href="README.ko.md">한국어</a> |
+  <a href="README.es.md">Español</a> |
+  <a href="README.de.md">Deutsch</a> |
+  <a href="README.fr.md">Français</a> |
+  <a href="README.pt-BR.md">Português</a>
 </p>
 
 <p align="center"><a
