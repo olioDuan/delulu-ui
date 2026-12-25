@@ -151,7 +151,7 @@ export function PetalScore({ items, "aria-label": label = "Scores" }: PetalScore
             <g key={name}>
               <g transform={`rotate(${60 * i + lean})`}>
                 <path d={outline(length, width)}
-                  fill={`color-mix(in srgb, var(--dl-border-strong) ${muted * 100}%, var(--dl-ink-primary))`} />
+                  fill={`color-mix(in srgb, var(--dl-hue-pink) ${100 - 72 * muted}%, var(--dl-bg-subtle))`} />
                 <line x1={-mark} x2={mark} y1={-radius(previous)} y2={-radius(previous)}
                   stroke={outside ? "var(--dl-ink-faint)" : "var(--dl-ink-inverse)"} strokeWidth="2" strokeLinecap="round"
                   opacity={reveal * (1 - muted)} />

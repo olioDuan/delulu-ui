@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-export type Face = { id: string; name: string; initials: string; color: string };
+export type Face = { id: string; name: string };
 export type FaceStackProps = {
   people: readonly Face[];
   value?: readonly string[];
@@ -165,9 +166,10 @@ export function FaceStack({ people, value, defaultValue = [], onValueChange, max
           {faces.map((person, index) => (
             <motion.span
               key={"face-" + person.id}
+              data-face={person.id}
               aria-hidden
-              className="absolute top-2 left-2 grid size-10 place-items-center rounded-full text-sm font-semibold text-[#09090b] ring-[3px] ring-dl-canvas"
-              style={{ background: person.color, zIndex: index + 1 }}
+              className="absolute top-2 left-2 size-10 rounded-full ring-[3px] ring-dl-canvas"
+              style={{ backgroundImage: marble(person.name), zIndex: index + 1 }}
               initial={
                 reduced || !open
                   ? { opacity: 0 }
@@ -175,14 +177,13 @@ export function FaceStack({ people, value, defaultValue = [], onValueChange, max
                       x: 3,
                       y: 71 + people.indexOf(person) * 44 - scroll,
                       scale: 0.75,
+                      rotate: -90 - index * 40,
                     }
               }
-              animate={{ x: index * 34, y: 0, scale: 1, opacity: 1 }}
+              animate={{ x: index * 34, y: 0, scale: 1, rotate: 0, opacity: 1 }}
               transition={{ ...travel, x: { ...travel, ease: EASE_ENTER }, opacity: enter }}
               exit={{ opacity: 0, y: reduced ? 0 : -12, scale: reduced ? 1 : 0.6, transition: exit }}
-            >
-              {person.initials}
-            </motion.span>
+            />
           ))}
           {overflow && (
             <motion.span
@@ -247,13 +248,7 @@ export function FaceStack({ people, value, defaultValue = [], onValueChange, max
                 onClick={() => toggle(person)}
                 className="dl-focus-ring flex h-11 w-full cursor-pointer items-center gap-[11px] rounded-[18px] pr-[14px] pl-2 text-base font-medium transition-transform motion-reduce:transition-none duration-dl-press hover:bg-dl-subtle motion-safe:active:scale-[.97]"
               >
-                <span
-                  aria-hidden
-                  className="grid size-[30px] shrink-0 place-items-center rounded-full text-[11px] font-semibold text-[#09090b]"
-                  style={{ background: person.color }}
-                >
-                  {person.initials}
-                </span>
+                <span aria-hidden className="size-[30px] shrink-0 rounded-full" style={{ backgroundImage: marble(person.name) }} />
                 <span className="truncate">{person.name}</span>
                 <span
                   aria-hidden

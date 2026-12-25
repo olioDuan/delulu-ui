@@ -10,7 +10,7 @@ export type SameAreaRatio = "4:3" | "1:1" | "3:4";
 export interface SameAreaProps {
   defaultValue?: SameAreaRatio;
   onValueChange?: (value: SameAreaRatio) => void;
-  /** Your own picture, centered in a 204px square and cropped to each shape. Defaults to a landscape. */
+  /** Your own picture, centered in a 204px square and cropped to each shape. Defaults to a swimmer seen from above. */
   children?: ReactNode;
   "aria-label"?: string;
 }
@@ -40,15 +40,8 @@ function window_(t: number) {
   return `inset(${round((CANVAS - h) / 2)}px ${round((CANVAS - w) / 2)}px round 24px)`;
 }
 
-function Landscape() {
-  return (
-    <svg width={CANVAS} height={CANVAS} viewBox="0 0 204 204" className="block">
-      <rect width="204" height="204" fill="#dfe3cf" />
-      <circle cx="127" cy="66" r="20" fill="#fbfdf3" />
-      <path fill="#aebd8c" d="M0 123.4C40.8 105.1 81.6 104 122.4 120.4S190.4 133.6 204 111.2V204H0Z" />
-      <path fill="#5f7345" d="M0 154C54.4 135.7 122.4 136.7 204 157.1V204H0Z" />
-    </svg>
-  );
+function Picture() {
+  return <img src="/same-area/pool.svg" alt="" draggable={false} width={CANVAS} height={CANVAS} className="block max-w-none" />;
 }
 
 function Frame({ t }: { t: number }) {
@@ -145,7 +138,7 @@ export function SameArea({
         {layers.map((layer, i) => (
           <div key={i} data-picture="" className="absolute inset-0 mix-blend-plus-lighter"
             style={{ clipPath: window_(layer.t), opacity: layer.opacity }}>
-            {children ?? <Landscape />}
+            {children ?? <Picture />}
           </div>
         ))}
       </div>

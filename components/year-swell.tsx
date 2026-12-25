@@ -179,10 +179,10 @@ function Total({ value, home }: { value: number; home: number }) {
 
 const SHADES = [
   "",
-  "bg-[var(--dl-border-strong)]",
-  "bg-[var(--dl-ink-faint)]",
-  "bg-[var(--dl-ink-secondary)]",
-  "bg-dl-ink-primary",
+  "bg-[color-mix(in_srgb,var(--dl-hue-green)_28%,var(--dl-bg-canvas))]",
+  "bg-[color-mix(in_srgb,var(--dl-hue-green)_56%,var(--dl-bg-canvas))]",
+  "bg-dl-green",
+  "bg-[color-mix(in_srgb,var(--dl-hue-green)_66%,var(--dl-ink-primary))]",
 ];
 
 type CellProps = {

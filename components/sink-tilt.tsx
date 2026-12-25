@@ -57,44 +57,12 @@ export function sense(box: Box, x: number, y: number) {
 
 const depthOf = (x: number, y: number) => Math.min(1, Math.hypot(x, y));
 
-function Picture({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="block size-full"
-      viewBox={`${-BLEED} ${-BLEED} ${210 + BLEED * 2} ${250 + BLEED * 2}`}
-      preserveAspectRatio="none"
-    >
-      {children}
-    </svg>
-  );
-}
+const picture = (name: string) => <img src={`/sink-tilt/${name}.svg`} alt="" draggable={false} className="block size-full max-w-none object-cover" />;
 
-const LANDSCAPE: readonly SinkTiltLayer[] = [
-  { art: <Picture><path d="M-12-12H222V262H-12Z" fill="#F3DCC0" /></Picture> },
-  { art: <Picture><circle cx="134.4" cy="75" r="27.3" fill="#FFF6E6" /></Picture>, depth: -8 },
-  {
-    art: (
-      <Picture>
-        <path
-          d="M-12 168.4C-8 165.7-4 162.9 0 160C42 130 84 128.333 126 155C168 181.667 196 176.667 210 140C214 129.5 218 124 222 122V262H-12Z"
-          fill="#E8B98A"
-        />
-      </Picture>
-    ),
-    depth: -3,
-  },
-  {
-    art: (
-      <Picture>
-        <path
-          d="M-12 217C-8 214.6-4 212.2 0 210C56 180 126 181.667 210 215C214 216.6 218 218.4 222 220.4V262H-12Z"
-          fill="#A9683F"
-        />
-      </Picture>
-    ),
-    depth: 7,
-  },
+const POND: readonly SinkTiltLayer[] = [
+  { art: picture("water") },
+  { art: picture("fish"), depth: -7 },
+  { art: picture("pads"), depth: 9 },
 ];
 
 function Layer({ art, depth = 0, nx, ny }: SinkTiltLayer & { nx: MotionValue<number>; ny: MotionValue<number> }) {
@@ -111,7 +79,7 @@ function Layer({ art, depth = 0, nx, ny }: SinkTiltLayer & { nx: MotionValue<num
   );
 }
 
-export function SinkTilt({ layers, src, onClick, "aria-label": label = "Sun over two hills" }: SinkTiltProps) {
+export function SinkTilt({ layers, src, onClick, "aria-label": label = "Koi pond" }: SinkTiltProps) {
   const reduced = useReducedMotion();
   const nx = useMotionValue(0);
   const ny = useMotionValue(0);
@@ -131,7 +99,7 @@ export function SinkTilt({ layers, src, onClick, "aria-label": label = "Sun over
             art: <img src={src} alt="" draggable={false} className="block size-full object-cover" />,
           },
         ]
-      : LANDSCAPE);
+      : POND);
 
   const tilt = useTransform(() => {
     const x = trim(clamp(nx.get(), OVER));

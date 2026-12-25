@@ -14,6 +14,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
+import { fileHue } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface PromptAttachment {
@@ -256,7 +257,7 @@ export function AgentPromptComposer({
                   exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, transition: { duration: T_EXIT, ease: EASE_EXIT } }}
                   transition={{ duration: T_ENTER, ease: EASE_ENTER, layout: { duration: T_TRAVEL, ease: EASE_TRAVEL } }}
                 >
-                  <FileText aria-hidden="true" className="size-3.5 shrink-0 text-dl-ink-muted" />
+                  <FileText aria-hidden="true" className="size-3.5 shrink-0 text-dl-ink-muted" style={{ color: fileHue(item.name) }} />
                   <span className="max-w-[200px] truncate">{item.name}</span>
                   <button
                     type="button"
@@ -357,7 +358,7 @@ export function AgentPromptComposer({
                         else onAddAttachment?.(file);
                         closeMenu(!!menu?.keyboard);
                       }}>
-                      <FileText aria-hidden="true" className="size-3.5 shrink-0 text-dl-ink-muted" />
+                      <FileText aria-hidden="true" className="size-3.5 shrink-0 text-dl-ink-muted" style={{ color: fileHue(file.name) }} />
                       <span className="min-w-0 truncate">{file.name}</span>
                     </MenuRow>
                   );

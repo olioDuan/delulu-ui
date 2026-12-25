@@ -7,6 +7,7 @@ import {
 import {
   EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_MICRO, T_TRAVEL,
 } from "@/lib/motion-tokens";
+import { fileHue } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface TreeThreadItem {
@@ -249,12 +250,6 @@ function Glyph({ children, className, style }: { children: React.ReactNode; clas
   );
 }
 
-const EXT_COLORS: Record<string, string> = {
-  css: "#7c5cd6", scss: "#7c5cd6", ts: "#3a78c8", tsx: "#3a78c8", js: "#c99412", jsx: "#c99412",
-  json: "#2e9c6b", html: "#db5b2b", svg: "#e0791f",
-};
-export const extensionColor = (name: string) => EXT_COLORS[name.slice(name.lastIndexOf(".") + 1).toLowerCase()];
-
 const ms = (s: number) => `${Math.round(s * 1000)}ms`;
 const bezier = (e: readonly number[]) => `cubic-bezier(${e.join(",")})`;
 const ENTER = bezier(EASE_ENTER);
@@ -354,7 +349,7 @@ function TreeRow({
 
   const left = INDENT * depth;
   const emph = selected || n.draft;
-  const color = extensionColor(n.name);
+  const color = fileHue(n.name);
   const settled = !n.draft;
 
   return (
@@ -385,7 +380,7 @@ function TreeRow({
                 <Glyph className="text-dl-ink-faint"><path d={FILE} /><path d="M10.5 1.5v3.75H15" /></Glyph>
                 <Glyph className="text-dl-ink-muted" style={fade(settled)}><path d={FILE} /><path d="M10.5 1.5v3.75H15" /></Glyph>
                 {color && (
-                  <Glyph style={{ color, ...fade(settled && n.fresh, 90) }}><path d={FILE} /><path d="M10.5 1.5v3.75H15" /></Glyph>
+                  <Glyph style={{ color, ...fade(settled, 90) }}><path d={FILE} /><path d="M10.5 1.5v3.75H15" /></Glyph>
                 )}
                 <svg ref={flash} data-clash-flash="" aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" fill="none"
                   stroke="currentColor" strokeWidth="1.425" strokeLinecap="round" strokeLinejoin="round"

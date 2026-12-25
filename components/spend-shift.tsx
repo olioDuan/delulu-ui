@@ -3,6 +3,7 @@
 import { animate, AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { EASE_ENTER, EASE_TRAVEL, T_ENTER, T_EXIT, T_PRESS } from "@/lib/motion-tokens";
+import { hueAt, pale } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type TripGroup = { name: string; trips: number; cents: number };
@@ -212,13 +213,17 @@ export function SpendShift({ items, label = "Trip spending", onChange }: SpendSh
           const showPrice = hot && inspect && (h + k) / 2 >= 32 && k >= 20;
           const priceY = right + k / 2 + (h < k - 10 ? -2 : Math.max(0, left - right) * 0.20);
           const hover = () => { if (!grab.current) setActive(i); };
-          const ink = strong ? "var(--dl-ink-primary)" : active !== null ? "var(--dl-border-hairline)" :
-            i === (priciest === 0 ? 1 : 0) ? "var(--dl-border-strong)" : "var(--dl-ink-faint)";
+          const hue = hueAt(i);
+          const ink = strong ? hue : pale(hue, active === null ? 34 : 18);
           return (
             <g key={name} onPointerMove={hover}>
               <motion.path d={ribbon(left, right, h, k)}
                 initial={false} animate={{ fill: ink, clipPath: entered || reduced ? "inset(0% 0% 0% 0%)" : "inset(0% 83% 0% 0%)" }}
                 transition={{ duration: reduced ? 0 : T_PRESS, clipPath: { duration: reduced ? 0 : OPENING, ease: EASE_TRAVEL } }} />
+              {[[104, left, h], [327, right, k]].map(([x, y, tall]) => (
+                <rect key={x} x={x} y={y} width="9" height={Math.max(2, tall)} rx="3" pointerEvents="none"
+                  style={{ fill: hue, opacity: !entered && !reduced && x > 104 ? 0 : active === null || strong ? 1 : 0.35, transition: "opacity var(--dl-motion-press)" }} />
+              ))}
               <g dominantBaseline="central" fill={strong || active === null ? "currentColor" : "var(--dl-ink-faint)"}
                 fontWeight={strong ? 600 : 500}>
                 <text x="100" textAnchor="end" y={left + h / 2}>{name}</text>

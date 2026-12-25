@@ -14,10 +14,10 @@ export interface GiveWayProps {
 }
 
 const defaults: Pictures = [
-  { name: "Dunes", src: "/give-way/dunes.svg" },
-  { name: "Harbor", src: "/give-way/harbor.svg" },
-  { name: "Grove", src: "/give-way/grove.svg" },
-  { name: "Heath", src: "/give-way/heath.svg" },
+  { name: "Street", src: "/give-way/street.svg" },
+  { name: "Lavender", src: "/give-way/lavender.svg" },
+  { name: "Breakfast", src: "/give-way/breakfast.svg" },
+  { name: "Railway", src: "/give-way/railway.svg" },
 ];
 
 const indices = [0, 1, 2, 3];
@@ -40,16 +40,13 @@ function Strip({ picture, index, selected, seams, sample, reduced }: {
     const inset = (196 - width.get()) / 2;
     return `inset(0px ${inset}px round ${Math.min(24, width.get() / 2)}px)`;
   });
-  const imageX = useTransform(() => sample ? -Math.min(27, (196 - width.get()) / 2) : 0);
   const left = useTransform(() => (196 - width.get()) / 2 + 18);
   const opacity = useTransform(() => Math.min(1, Math.max(0, sample ? (width.get() - 116) / 56 : (width.get() - 188) / 8)));
   const y = useTransform(() => reduced ? 0 : 10 * (1 - opacity.get()));
 
   return (
     <motion.div className="absolute inset-y-0 left-0 w-[196px] bg-dl-subtle" style={{ x, clipPath }}>
-      <motion.div className="absolute inset-0 bg-cover bg-center" style={{
-        x: imageX, backgroundImage: `url(${JSON.stringify(picture.src)})`,
-      }} />
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${JSON.stringify(picture.src)})` }} />
       <motion.div initial={false} animate={{ opacity: selected ? 1 : 0 }}
         transition={{ duration: reduced ? 0 : selected ? T_ENTER : T_EXIT / 2, ease: EASE_ENTER }}>
         <motion.div className="absolute inset-0" style={{ opacity }}>

@@ -12,6 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { cn } from "@/lib/cn";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface GapBookerBusy {
@@ -23,7 +24,7 @@ export interface GapBookerProps {
   /** The day, shown under the time, such as "Wednesday, January 6". */
   date: string;
   /** Who the meeting is with. */
-  person: { name: string; initials: string };
+  person: { name: string };
   /** Busy spans, in minutes after midnight. */
   busy: readonly GapBookerBusy[];
   /** First and last minute of the band. Defaults to 9:00 and 17:00. */
@@ -568,9 +569,7 @@ export function GapBooker({
 
       <div className="mt-2.5 flex h-9 items-center justify-between">
         <div className="flex items-center gap-[9px]">
-          <span aria-hidden="true" className="flex size-[26px] items-center justify-center rounded-full bg-[#d6d3cd] text-[10px] font-semibold text-[#09090b]">
-            {person.initials}
-          </span>
+          <span aria-hidden="true" className="size-[26px] rounded-full" style={{ backgroundImage: marble(person.name) }} />
           <span className="text-[14px] leading-[17px] font-medium text-dl-ink-primary">{person.name}</span>
         </div>
         <button

@@ -32,11 +32,11 @@ export interface PreviewFolderProps {
 }
 
 const DEFAULT_FILES: readonly PreviewFolderFile[] = [
-  { id: "cover", name: "Cover", color: "#e6dfd1", art: ART.cover },
-  { id: "numbers", name: "Numbers", color: "#c7d2da", art: ART.numbers },
-  { id: "layout", name: "Layout", color: "#d8dccf", art: ART.layout },
-  { id: "marks", name: "Marks", color: "#e4d3d0", art: ART.marks },
-  { id: "motion", name: "Motion", color: "#d5d3df", art: ART.motion },
+  { id: "layout", name: "Layout", color: "#eef4fa", art: ART.layout },
+  { id: "numbers", name: "Numbers", color: "#2478ff", art: ART.numbers },
+  { id: "cover", name: "Cover", color: "#e6f3fd", art: ART.cover },
+  { id: "marks", name: "Marks", color: "#f96a1c", art: ART.marks },
+  { id: "motion", name: "Motion", color: "#12356f", art: ART.motion },
 ];
 
 const W = 396;

@@ -104,10 +104,10 @@ interface Palette {
 }
 
 const PALETTES: Record<CardNetwork, Palette> = {
-  visa: { ink: "#3f617b", chip: "#c9d8e6", chipLine: "#8fb0c9" },
-  mastercard: { ink: "#7b4c3f", chip: "#e6d0c9", chipLine: "#c99d8f" },
-  amex: { ink: "#3f7b68", chip: "#c9e6dc", chipLine: "#8fc9b5" },
-  discover: { ink: "#7b663f", chip: "#e6dcc9", chipLine: "#c9b38f" },
+  visa: { ink: "#2456c9", chip: "#cfe0ff", chipLine: "#8fb2f7" },
+  mastercard: { ink: "#c4472a", chip: "#ffd9cd", chipLine: "#f3a48e" },
+  amex: { ink: "#0d7f5c", chip: "#c4f2e1", chipLine: "#7fd0b3" },
+  discover: { ink: "#7a49cf", chip: "#e6d9ff", chipLine: "#b99cf0" },
 };
 
 const CARD_W = 336;

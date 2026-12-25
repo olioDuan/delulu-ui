@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { EASE_ENTER, EASE_EXIT, EASE_PRESS, EASE_TRAVEL, T_ENTER, T_EXIT, T_PRESS, T_TRAVEL } from "@/lib/motion-tokens";
+import { deep, pale } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface PollOption {
@@ -10,6 +11,8 @@ export interface PollOption {
   label: string;
   /** Votes from everyone else. The current person's vote is added on top. */
   votes: number;
+  /** A color that belongs to the answer, such as orange for warmer. Black and gray without one. */
+  hue?: string;
 }
 
 export interface PollPourProps {
@@ -123,7 +126,7 @@ function Row({ option, count, max, voted, chosen, labelWidth, reduced, onPick, m
       <motion.span aria-hidden className="absolute inset-0 rounded-full shadow-[0_8px_22px_#00000014]" style={{ opacity: shadowOpacity }} />
       <motion.span aria-hidden className="absolute inset-0" style={{ clipPath }}>
         <span className="absolute inset-0 rounded-full bg-dl-canvas ring-1 ring-inset ring-dl-ink-primary/5" />
-        <motion.span className="absolute inset-0 bg-dl-hairline-strong" style={{ opacity: gray }} />
+        <motion.span className="absolute inset-0 bg-dl-hairline-strong" style={{ opacity: gray, background: option.hue && pale(option.hue) }} />
       </motion.span>
       <motion.span aria-hidden className="absolute inset-0 flex items-center justify-center" style={{ x: shift }}>
         <span ref={measure} className="whitespace-nowrap text-[18px] font-semibold leading-[26px]">{option.label}</span>
@@ -133,8 +136,8 @@ function Row({ option, count, max, voted, chosen, labelWidth, reduced, onPick, m
         {Array.from({ length: places }, (_, i) => <Place key={places - 1 - i} n={n} place={places - 1 - i} />)}
       </motion.span>
       <motion.span aria-hidden className="absolute inset-0" style={{ clipPath, opacity: black }}>
-        <span className="absolute inset-0 bg-dl-inverse" />
-        <span className="text-dl-ink-inverse">{label}</span>
+        <span className="absolute inset-0 bg-dl-inverse" style={{ background: option.hue && deep(option.hue, 92) }} />
+        <span className={option.hue ? "text-white" : "text-dl-ink-inverse"}>{label}</span>
       </motion.span>
       <span aria-hidden data-ring="" style={{ right: voted ? -14 : 0 }}
         className="absolute inset-y-0 left-0 rounded-full [:focus-visible>&]:[outline:var(--dl-focus-ring-offset-outline)] [:focus-visible>&]:[outline-offset:var(--dl-focus-ring-offset-gap)] [:focus-visible>&]:[box-shadow:var(--dl-focus-ring-offset)]" />

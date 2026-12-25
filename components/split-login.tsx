@@ -3,14 +3,13 @@
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { easeMicro, EASE_EXIT, T_ENTER, T_EXIT, T_MICRO } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type SplitLoginPhase = "email" | "code" | "done";
 export interface SplitLoginProps {
   /** The person shown once signed in. */
   name: string;
-  /** Letters in the avatar. Defaults to the first letters of the first two words of `name`. */
-  initials?: string;
   defaultEmail?: string;
   /** Checks the six digits. Resolve `true` to sign in, `false` to shake and clear. Defaults to accepting any code. */
   verify?: (code: string) => boolean | Promise<boolean>;
@@ -96,13 +95,10 @@ function Digit({ value, index, delay, fall, reduced }: { value: string | undefin
   );
 }
 
-const initialsOf = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]!.toUpperCase()).join("");
-
 const EMPTY = { value: "", from: 0 };
 
 export function SplitLogin({
-  name, initials, defaultEmail = "", verify, phase: phaseProp, defaultPhase = "email", onPhaseChange, onSignedIn,
+  name, defaultEmail = "", verify, phase: phaseProp, defaultPhase = "email", onPhaseChange, onSignedIn,
 }: SplitLoginProps) {
   const reduced = useReducedMotion();
   const [inner, setInner] = useState<SplitLoginPhase>(defaultPhase);
@@ -264,11 +260,9 @@ export function SplitLogin({
         transition: t("opacity", "enter", isDone ? 160 : 0),
       }} />
       <div aria-hidden className="pointer-events-none absolute" style={{ left: (WIDTH - capsule) / 2, top: PILL_TOP, width: capsule, height: CELL_H }}>
-        <div className="absolute top-[11px] left-3 grid size-[42px] place-items-center rounded-full bg-[#d8dccf] text-base leading-none font-semibold text-[#09090b]"
-          style={{ opacity: +isDone, transform: `translateX(${isDone ? 0 : -18}px)`,
-            transition: isDone ? `${t("opacity", "enter", 240)}, ${t("transform", "travel", 240)}` : t("opacity", "exit") }}>
-          {initials ?? initialsOf(name)}
-        </div>
+        <div className="absolute top-[11px] left-3 size-[42px] rounded-full"
+          style={{ backgroundImage: marble(name), opacity: +isDone, transform: isDone ? "none" : "translateX(-18px) rotate(-120deg)",
+            transition: isDone ? `${t("opacity", "enter", 240)}, ${t("transform", "travel", 240)}` : t("opacity", "exit") }} />
         <div className="absolute top-0 left-[66px] flex h-16 items-center text-[19px] leading-none font-semibold tracking-[-0.3px] whitespace-nowrap text-dl-ink-inverse"
           style={{ opacity: +isDone, transition: t("opacity", isDone ? "enter" : "exit", isDone ? 300 : 0) }}>
           {name}

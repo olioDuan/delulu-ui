@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { EASE_ENTER, EASE_EXIT, T_ENTER, T_EXIT, T_PRESS } from "@/lib/motion-tokens";
+import { hueAt, pale } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type StreamSeries = { name: string; values: readonly number[] };
@@ -21,8 +22,8 @@ const GRAPHIC_TOP = 56;
 export const SOLO_H = 120;
 const SEAM = 2.5;
 
-const REST_SHADES = [0.136, 0.353, 0.69, 0.068];
-const QUIET_SHADE = 0.136;
+const REST_SHARE = 36;
+const QUIET_SHARE = 20;
 
 const SLIDE = { k: 300, c: 33 };
 const SOLO = { k: 42, c: 13 };
@@ -134,7 +135,7 @@ export function StreamRibbon({ series, unit = "hr", "aria-label": label = "Liste
   const fills = useRef<(SVGPathElement | null)[]>([]);
   const groups = useRef<(SVGGElement | null)[]>([]);
   const seams = useRef<(SVGPathElement | null)[]>([]);
-  const black = useRef<SVGPathElement>(null);
+  const strong = useRef<SVGPathElement>(null);
   const frame = useRef(0);
   const id = useId();
 
@@ -155,7 +156,7 @@ export function StreamRibbon({ series, unit = "hr", "aria-label": label = "Liste
         groups.current[j]?.setAttribute("opacity", String(f(clamp01(weights[j] / 0.25))));
       }
       for (let j = 1; j < count; j++) seams.current[j]?.setAttribute("d", line(all[j]));
-      black.current?.setAttribute("d", band(edgeAt(all, s.at), edgeAt(all, s.at + 1)));
+      strong.current?.setAttribute("d", band(edgeAt(all, s.at), edgeAt(all, s.at + 1)));
     };
 
     cancelAnimationFrame(frame.current);
@@ -256,7 +257,7 @@ export function StreamRibbon({ series, unit = "hr", "aria-label": label = "Liste
   const number = shown === null ? "" : String(solo !== null ? Math.round(totals[solo]) : percent[shown]);
   const suffix = solo !== null ? ` ${unit}` : "%";
   const status = shown === null ? "" : `${name}, ${number}${suffix}${solo !== null ? ", shown alone" : ""}`;
-  const shade = (j: number) => (j === lead && shown === null ? 1 : shown === null ? REST_SHADES[(j - (j > lead ? 1 : 0)) % REST_SHADES.length] : QUIET_SHADE);
+  const shade = (j: number) => (j === lead && shown === null ? hueAt(j) : pale(hueAt(j), shown === null ? REST_SHARE : QUIET_SHARE));
 
   return (
     <div data-stream-ribbon="" onReset={() => { setPointed(null); setSolo(null); }}
@@ -303,15 +304,15 @@ export function StreamRibbon({ series, unit = "hr", "aria-label": label = "Liste
         {series.map((s, j) => (
           <g key={s.name} ref={el => { groups.current[j] = el; }}>
             <path ref={el => { fills.current[j] = el; }} d={band(restEdges[j], restEdges[j + 1])} data-ribbon={s.name}
-              className="fill-dl-ink-primary" style={{ opacity: shade(j), transition: "opacity var(--dl-motion-travel)" }} />
+              style={{ fill: shade(j), transition: "fill var(--dl-motion-travel)" }} />
           </g>
         ))}
         {series.map((s, j) => j > 0 && (
           <path key={s.name} ref={el => { seams.current[j] = el; }} d={line(restEdges[j])} fill="none"
             strokeWidth={SEAM} strokeLinejoin="round" className="stroke-dl-subtle" />
         ))}
-        <path ref={black} d={band(restEdges[lead], restEdges[lead + 1])} data-black=""
-          strokeWidth={SEAM} strokeLinejoin="round" className="fill-dl-ink-primary stroke-dl-subtle" />
+        <path ref={strong} d={band(restEdges[lead], restEdges[lead + 1])} data-strong=""
+          strokeWidth={SEAM} strokeLinejoin="round" className="stroke-dl-subtle" style={{ fill: hueAt(shown ?? lead), transition: "fill var(--dl-motion-travel)" }} />
       </svg>
       <div role="listbox" tabIndex={0} aria-label={label}
         aria-activedescendant={shown === null ? undefined : `${id}-${shown}`}

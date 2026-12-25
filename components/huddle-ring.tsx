@@ -1,11 +1,11 @@
 "use client";
 
+import { glass, gloss } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-type Participant = { initials: string; color: string };
-
 export interface HuddleRingProps {
-  participants?: readonly [Participant, Participant, Participant];
+  /** Three names, the local user last. */
+  participants?: readonly [string, string, string];
   joined: boolean;
   muted: boolean;
   speaker?: 0 | 1 | 2 | null;
@@ -14,11 +14,7 @@ export interface HuddleRingProps {
   onMutedChange: (muted: boolean) => void;
 }
 
-const people = [
-  { initials: "MO", color: "#d8dccf" },
-  { initials: "MP", color: "#d6d3cd" },
-  { initials: "TK", color: "#c7d2da" },
-] as const;
+const people = ["Mena", "Mina", "Theo"] as const;
 
 const button = "dl-focus-ring absolute grid h-[52px] cursor-pointer place-items-center rounded-full motion-safe:active:scale-[.97] transition-[scale] motion-reduce:transition-none duration-dl-press ease-dl-press";
 const icon = (name: string) => `url(/huddle-ring/${name}.svg) center / 20px 20px no-repeat`;
@@ -41,20 +37,21 @@ export function HuddleRing({
   return (
     <div role="group" aria-label="Huddle" className="relative h-[150px] w-[232px] select-none font-sans font-semibold">
       <div className="absolute inset-x-0 top-0 grid h-[76px] place-items-center">
-        {participants.map(({ initials, color }, index) => {
+        {participants.map((name, index) => {
           const local = index === 2;
           const size = !joined && local ? 22 : active === index ? 76 : speaking ? 60 : local ? 46 : 64;
           return (
-            <span key={index} aria-hidden={local && !joined}
-              className="absolute grid size-16 place-items-center rounded-full text-[22px] text-[#09090b]"
+            <span key={index} data-person={name} aria-hidden={local && !joined}
+              className="absolute size-16 rounded-full"
               style={{
-                backgroundColor: color,
                 opacity: local ? !joined ? 0 : speaking ? 1 : 0.6 : 1,
                 transform: `translateX(${centers[index]}px) scale(${size / 64})`,
                 transition: reduced ? "opacity var(--dl-motion-exit)" :
                   `${travel}, opacity var(--dl-motion-${joined ? "enter" : "exit"})`,
               }}>
-              {initials}
+              <span className="absolute inset-0 rounded-full motion-safe:animate-dl-turn"
+                style={{ backgroundImage: glass(name), animationPlayState: active === index ? "running" : "paused" }} />
+              <span className="absolute inset-0 rounded-full" style={{ backgroundImage: gloss(name) }} />
             </span>
           );
         })}
@@ -107,7 +104,7 @@ export function HuddleRing({
           </span>
         </button>
       </div>
-      <span role="status" className="sr-only">{!joined ? "" : speaking ? `${participants[active].initials} speaking` : "Joined"}</span>
+      <span role="status" className="sr-only">{!joined ? "" : speaking ? `${participants[active]} speaking` : "Joined"}</span>
     </div>
   );
 }

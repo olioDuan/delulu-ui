@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
 
@@ -35,13 +36,10 @@ const ROLE_LABEL: Record<ShareRole, string> = { view: "Can view", edit: "Can edi
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CLEAR_AFTER = 220;
 const COPIED_FOR = 1600;
-const FRESH_FOR = 1800;
 const ROLE_CHECK_FOR = 1200;
 
 const nameFrom = (email: string) =>
   email.split("@")[0].split(/[._-]+/).filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join(" ") || email;
-const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]?.toUpperCase()).join("");
 
 interface MenuState {
   id: string;
@@ -175,7 +173,6 @@ export function ShareAccessPopover({
   const [invalid, setInvalid] = useState(false);
   const [inviteRole, setInviteRole] = useState<ShareRole>("edit");
   const [menu, setMenu] = useState<MenuState | null>(null);
-  const [fresh, setFresh] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [changed, setChanged] = useState<string | null>(null);
   const changedTimer = useRef<number | undefined>(undefined);
@@ -214,8 +211,6 @@ export function ShareAccessPopover({
     commitMembers([...added, ...members]);
     onInvite?.(emails, inviteRole);
     setNote(`${added.map(member => member.name).join(", ")} added`);
-    setFresh(added.map(member => member.id));
-    later(FRESH_FOR, () => setFresh([]));
     later(CLEAR_AFTER, () => setChips([]));
   }
 
@@ -391,15 +386,8 @@ export function ShareAccessPopover({
             >
               <div className="min-h-0 overflow-hidden">
                 <div className="flex h-[46px] items-center gap-[11px]">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "grid size-[30px] shrink-0 place-items-center rounded-full text-[12px] leading-4 font-medium transition-colors duration-dl-enter ease-dl-enter",
-                      fresh.includes(member.id) ? "bg-dl-inverse text-dl-ink-inverse" : "bg-dl-subtle text-dl-ink-muted",
-                    )}
-                  >
-                    {initials(member.name)}
-                  </span>
+                  <motion.span aria-hidden="true" className="size-[30px] shrink-0 rounded-full" style={{ backgroundImage: marble(member.name) }}
+                    initial={reduced ? false : { x: -16, rotate: -200 }} animate={{ x: 0, rotate: 0 }} transition={travel} />
                   <span className="min-w-0 flex-1 truncate text-[14px] leading-5 tracking-[-0.08px] text-dl-ink-primary">{member.name}</span>
                   {member.role === "owner" ? (
                     <span className="shrink-0 text-[13px] leading-[18px] text-dl-ink-muted">Owner</span>

@@ -7,10 +7,11 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_MICRO, T_TRAVEL, easeMicro } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type LaneRelayLane = { id: string; title: string };
-export type LaneRelayCard = { id: string; title: string; lane: string };
+export type LaneRelayCard = { id: string; title: string; lane: string; who?: string };
 export type LaneRelayMove = { card: string; from: string; to: string; index: number };
 
 export interface LaneRelayProps {
@@ -31,10 +32,10 @@ export const DEFAULT_LANES: readonly LaneRelayLane[] = [
   { id: "done", title: "Done" },
 ];
 export const DEFAULT_CARDS: readonly LaneRelayCard[] = [
-  { id: "copy", title: "Copy edits", lane: "next" },
-  { id: "dark", title: "Dark mode", lane: "next" },
-  { id: "search", title: "Search", lane: "now" },
-  { id: "login", title: "Login", lane: "done" },
+  { id: "copy", title: "Copy edits", lane: "next", who: "Mena" },
+  { id: "dark", title: "Dark mode", lane: "next", who: "Theo" },
+  { id: "search", title: "Search", lane: "now", who: "Mina" },
+  { id: "login", title: "Login", lane: "done", who: "Ana" },
 ];
 
 const LANE_W = 124;
@@ -246,6 +247,10 @@ function Card({
         animate={{ opacity: lifted || raised ? 1 : 0 }}
         transition={lifted || raised ? { duration: T_ENTER, ease: EASE_ENTER } : { duration: T_TRAVEL, ease: EASE_EXIT }} />
       <span className="relative whitespace-nowrap">{card.title}</span>
+      {card.who && (
+        <motion.span aria-hidden="true" className="pointer-events-none absolute top-[15px] left-[94px] size-[18px] rounded-full" style={{ backgroundImage: marble(card.who) }}
+          initial={false} animate={{ opacity: checked ? 0 : 1 }} transition={{ duration: checked ? T_EXIT : T_ENTER, delay: checked && !reduced ? 0.06 : 0 }} />
+      )}
       <Check show={checked} reduced={reduced} />
     </motion.button>
   );
@@ -611,7 +616,7 @@ export function LaneRelay({
               at={keyboard && !reduced ? { x: at.x, y: at.y + KEY_LIFT } : at}
               kind={kind} driven={raised || (lifted && carry?.mode === "pointer")} lifted={lifted} raised={raised} landing={landing === card.id}
               checked={card.lane === done && !lifted && landing !== card.id} top={top === card.id}
-              label={`${card.title}, ${laneTitle(card.lane)}, ${lane.indexOf(card) + 1} of ${lane.length}`}
+              label={`${card.title}, ${card.who ? `${card.who}, ` : ""}${laneTitle(card.lane)}, ${lane.indexOf(card) + 1} of ${lane.length}`}
               hintId={hintId} reduced={reduced}
               onLanded={onLanded} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
               onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onKeyDown={onKeyDown} onBlur={onBlur} />

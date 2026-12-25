@@ -15,11 +15,11 @@ export interface DrumGalleryProps {
 }
 
 const defaults: readonly DrumPhoto[] = [
-  { name: "Meadow", src: "/drum-gallery/meadow.svg" },
-  { name: "Heather", src: "/drum-gallery/heather.svg" },
-  { name: "Stone", src: "/drum-gallery/stone.svg" },
-  { name: "Dune", src: "/drum-gallery/dune.svg" },
-  { name: "Lake", src: "/drum-gallery/lake.svg" },
+  { name: "Salt", src: "/drum-gallery/salt.svg" },
+  { name: "Snow", src: "/drum-gallery/snow.svg" },
+  { name: "Port", src: "/drum-gallery/port.svg" },
+  { name: "Garden", src: "/drum-gallery/garden.svg" },
+  { name: "Track", src: "/drum-gallery/track.svg" },
 ];
 
 const SLOTS = 10;

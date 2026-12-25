@@ -35,7 +35,7 @@ const LIFT = 8;
 const SQUASH_MS = Math.round(T_TRAVEL * 1600);
 const MERGE_MS = Math.round(T_PRESS * 1000);
 const GHOST_LINGER_MS = 1100;
-const TONES = ["var(--dl-bg-inverse)", "var(--dl-ink-secondary)", "var(--dl-ink-faint)", "var(--dl-border-strong)"];
+const TONES = ["var(--dl-bg-inverse)", "var(--dl-hue-orange)", "var(--dl-hue-green)", "var(--dl-hue-blue)"];
 const GRAVITY = [0.5, 0, 0.9, 0.55] as const;
 
 const fmt = (tokens: number) => Math.round(tokens / 1000) + "k";

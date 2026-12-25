@@ -1,6 +1,6 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">138 React-Komponenten rund um kleine Interaktionen. Alle ansehen auf <a href="https://delulu-ui.com/de">delulu-ui.com</a>.</p>
+<p align="center">144 React-Komponenten rund um kleine Interaktionen. Alle ansehen auf <a href="https://delulu-ui.com/de">delulu-ui.com</a>.</p>
 
 <p align="center">
   <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>

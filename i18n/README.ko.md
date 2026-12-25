@@ -1,6 +1,6 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">작은 인터랙션을 중심으로 만든 React 컴포넌트 138개입니다. <a href="https://delulu-ui.com/ko">delulu-ui.com</a>에서 모두 볼 수 있습니다.</p>
+<p align="center">작은 인터랙션을 중심으로 만든 React 컴포넌트 144개입니다. <a href="https://delulu-ui.com/ko">delulu-ui.com</a>에서 모두 볼 수 있습니다.</p>
 
 <p align="center">
   <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>

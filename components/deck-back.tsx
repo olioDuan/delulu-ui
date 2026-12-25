@@ -26,10 +26,10 @@ export interface DeckBackProps {
 }
 
 export const DEFAULT_CARDS: readonly DeckBackCard[] = [
-  { id: "dunes", label: "Dunes", src: "/deck-back/peach.svg" },
-  { id: "shore", label: "Shore", src: "/deck-back/blue.svg" },
-  { id: "meadow", label: "Meadow", src: "/deck-back/green.svg" },
-  { id: "dusk", label: "Dusk", src: "/deck-back/pink.svg" },
+  { id: "tennis", label: "Tennis", src: "/deck-back/tennis.svg" },
+  { id: "tulips", label: "Tulips", src: "/deck-back/tulips.svg" },
+  { id: "rowing", label: "Rowing", src: "/deck-back/rowing.svg" },
+  { id: "crossing", label: "Crossing", src: "/deck-back/crossing.svg" },
 ];
 
 const W = 150;

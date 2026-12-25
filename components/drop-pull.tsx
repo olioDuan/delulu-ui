@@ -10,11 +10,13 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_PRESS, T_TRAVEL, travelEase } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/cn";
 
 export interface DropPullItem {
   id: string;
+  /** What happened. Its first word is a name and draws the marble. */
   text: string;
 }
 
@@ -629,7 +631,7 @@ export function DropPull({
                 animate="in"
                 exit="gone"
               >
-                <span aria-hidden="true" className="size-9 shrink-0 rounded-full bg-dl-hairline-strong" />
+                <span aria-hidden="true" className="size-9 shrink-0 rounded-full" style={{ backgroundImage: marble(item.text) }} />
                 <span className="text-[17px] font-medium whitespace-nowrap text-dl-ink-primary">{item.text}</span>
               </motion.li>
             );

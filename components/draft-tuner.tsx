@@ -6,6 +6,7 @@ import {
   type KeyboardEvent, type PointerEvent,
 } from "react";
 import { EASE_ENTER, EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { compose, rewrite, applyEdit, removed, words as splitWords, type Slot, type Word } from "./draft-tuner/text";
 
@@ -48,7 +49,7 @@ export const DEFAULT_STOPS: DraftStop[] = [
 ];
 
 export interface DraftTunerProps {
-  recipient?: { name: string; initials: string };
+  recipient?: { name: string };
   stops?: DraftStop[];
   /** Index into `stops` the card starts on. Defaults to the stop nearest the middle of the track. */
   defaultStop?: number;
@@ -103,7 +104,7 @@ function Tone({ on, inks, children }: { on: number; inks: string[]; children: st
 }
 
 export function DraftTuner({
-  recipient = { name: "Mina Park", initials: "MP" },
+  recipient = { name: "Mina Park" },
   stops = DEFAULT_STOPS,
   defaultStop: startStop,
   undoMs = UNDO_MS,
@@ -457,11 +458,12 @@ export function DraftTuner({
       <span ref={avatar} className="absolute top-[21px] left-6 z-10 size-7">
         <motion.span
           initial={false}
-          className="grid size-7 origin-top-left place-items-center rounded-full bg-[#d6d3cd] text-[11px] font-semibold text-[#09090b]"
+          className="block size-7 origin-top-left"
           animate={sent ? { x: 16, y: fold - 6, scale: 30 / 28 } : { x: 0, y: 0, scale: 1 }}
           transition={travel}
         >
-          {recipient.initials}
+          <motion.span aria-hidden="true" initial={false} className="block size-full rounded-full" style={{ backgroundImage: marble(recipient.name) }}
+            animate={{ rotate: sent && !reduced ? 200 : 0 }} transition={travel} />
         </motion.span>
       </span>
 

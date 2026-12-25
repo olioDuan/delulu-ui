@@ -67,10 +67,16 @@ export interface PocketWalletProps {
   "aria-label"?: string;
 }
 
+const PAPER = {
+  rings: "radial-gradient(circle at 72% -14%, #6aa5ff 0 64px, transparent 65px), radial-gradient(circle at 96% 34%, #458dff 0 92px, transparent 93px), #2478ff",
+  tide: "radial-gradient(circle at 22% 206%, #ffa765 0 308px, transparent 309px), radial-gradient(circle at 58% 214%, #ff8a3f 0 326px, transparent 327px), #f3611a",
+  bands: "linear-gradient(118deg, #a67bf8 0 26%, transparent 26.4%), linear-gradient(118deg, #9763f3 0 52%, transparent 52.4%), #8446ea",
+};
+
 export const DEFAULT_WALLET_CARDS: readonly PocketWalletCard[] = [
-  { id: "juniper", name: "Juniper", last4: "5518", color: "#c7d2da", ink: "dark" },
-  { id: "harbor", name: "Harbor", last4: "0347", color: "#e6dfd1", ink: "dark" },
-  { id: "northline", name: "Northline", last4: "2096", color: "#3f3f46", ink: "light" },
+  { id: "juniper", name: "Juniper", last4: "5518", color: PAPER.rings, ink: "light" },
+  { id: "harbor", name: "Harbor", last4: "0347", color: PAPER.tide, ink: "light" },
+  { id: "northline", name: "Northline", last4: "2096", color: PAPER.bands, ink: "light" },
 ];
 
 const HEADROOM = 24;
@@ -256,7 +262,7 @@ function CardFace({
         top: CARD_TOP + CARD_STEP * index,
         width: CARD_W,
         height: CARD_H,
-        backgroundColor: card.color,
+        background: card.color,
         boxShadow: "0 -4px 7px rgb(0 0 0 / 0.19)",
         y,
         rotate,

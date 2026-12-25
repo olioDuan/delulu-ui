@@ -739,7 +739,7 @@ export function StarSweep({
                 className="absolute inset-0 block"
                 style={{ clipPath: `inset(0 ${(1 - starFillFraction(initial, i)) * 100}% 0 0)` }}
               >
-                <StarIcon className="text-dl-ink-primary" />
+                <StarIcon className="text-dl-yellow" />
               </span>
             </span>
           );

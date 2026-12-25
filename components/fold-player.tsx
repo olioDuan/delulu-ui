@@ -14,7 +14,7 @@ export interface FoldPlayerTrack {
   artist: string;
   /** Seconds. */
   duration: number;
-  /** Fills a 132px square, e.g. `<img className="size-full object-cover" />`. Defaults to a landscape. */
+  /** Fills a 132px square, e.g. `<img className="size-full object-cover" />`. Defaults to a beach seen from above. */
   cover?: ReactNode;
   /** Bar heights of the waveform, each 0 to 1. */
   peaks?: readonly number[];
@@ -139,17 +139,6 @@ export function speak(seconds: number) {
   const rest = total % 60;
   if (!minutes) return count(rest, "second");
   return rest ? `${count(minutes, "minute")} ${count(rest, "second")}` : count(minutes, "minute");
-}
-
-function Landscape() {
-  return (
-    <svg width="132" height="132" viewBox="0 0 132 132" className="block">
-      <path fill="#c9d8e6" d="M0 0H132V132H0Z" />
-      <circle cx="84.48" cy="39.6" r="17.16" fill="#f4f9fd" />
-      <path fill="#8fb0c9" d="M0 84.48C26.4 68.64 52.8 67.76 79.2 81.84S123.2 93.28 132 73.92V132H0Z" />
-      <path fill="#3f617b" d="M0 110.88C35.2 95.04 79.2 95.92 132 113.52V132H0Z" />
-    </svg>
-  );
 }
 
 function Skip({ back }: { back?: boolean }) {
@@ -559,7 +548,7 @@ export function FoldPlayer({
         <div data-fold="face" aria-hidden="true" className="pointer-events-auto absolute inset-0 bg-dl-canvas" style={initial.face} />
         <div data-fold="cover" data-part="cover" aria-hidden="true"
           className="pointer-events-auto absolute top-0 left-0 size-[132px] origin-top-left overflow-hidden" style={initial.cover}>
-          {track.cover ?? <Landscape />}
+          {track.cover ?? <img src="/fold-player/beach.svg" alt="" draggable={false} className="block size-full max-w-none" />}
         </div>
         <div className="pointer-events-none absolute inset-0 overflow-hidden whitespace-nowrap proportional-nums">
           <div data-fold="title" data-part="title"

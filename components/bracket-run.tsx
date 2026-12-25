@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { bezier, easeMicro, EASE_EXIT, EASE_TRAVEL, T_EXIT } from "@/lib/motion-tokens";
+import { deep } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type BracketRound = 0 | 1 | 2;
@@ -119,6 +120,9 @@ function useRunClock(round: BracketRound, reduced: boolean, onPop: () => void) {
   }, [round, reduced]);
   return time;
 }
+
+const COLORS = ["var(--dl-hue-blue)", "var(--dl-hue-orange)", "var(--dl-hue-pink)", "var(--dl-hue-green)"];
+const colorOf = (team: number) => deep(COLORS[team % COLORS.length], 92);
 
 const pill = "dl-focus-ring absolute h-[42px] w-[112px] cursor-pointer rounded-[21px] text-left text-[15px] leading-[18px]";
 const surface = "absolute inset-0 rounded-[inherit] bg-dl-canvas shadow-[0_8px_22px_#00000014,inset_0_0_0_1px_#09090b0d]";
@@ -341,9 +345,8 @@ export function BracketRun({
             style={{ opacity: ghost ? 1 : 0.4, transition: "opacity var(--dl-motion-enter)" }} />
         ))}
         {roads.map(({ id, route, p, on }) => (
-          <path key={id} data-run={id} d={route.d} stroke="var(--dl-ink-primary)" strokeWidth="3" pathLength={1}
-            strokeDasharray="1 2"
-            style={{ strokeDashoffset: 1 - p, ...(on && p < 1 ? { opacity: 1, transition: "none" } : appear(on)) }} />
+          <path key={id} data-run={id} d={route.d} strokeWidth="3" pathLength={1} strokeDasharray="1 2"
+            style={{ stroke: colorOf(id.startsWith("semi") ? semiWinners[Number(id.slice(5))] : Number(id.slice(5))), strokeDashoffset: 1 - p, ...(on && p < 1 ? { opacity: 1, transition: "none" } : appear(on)) }} />
         ))}
       </svg>
 
@@ -360,8 +363,9 @@ export function BracketRun({
             <span className={surface} />
             <span className="absolute top-3 left-4">{name}</span>
             <span className="text-dl-ink-faint"><Digits value={score} show={scored[0]} reduced={reduced} /></span>
-            <span aria-hidden className="absolute inset-0 rounded-[inherit] bg-dl-inverse text-dl-ink-inverse"
+            <span aria-hidden className="absolute inset-0 rounded-[inherit] text-white"
               style={{
+                background: colorOf(team),
                 clipPath: `inset(0 ${dark || reduced ? 0 : 100}% 0 0 round 21px)`,
                 opacity: Number(inked),
                 transition: reduced ? "opacity var(--dl-motion-enter)" : dark

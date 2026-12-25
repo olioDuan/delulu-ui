@@ -13,6 +13,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { EASE_EXIT, EASE_TRAVEL, T_ENTER, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   amplitude,
@@ -31,12 +32,10 @@ import {
 
 export interface HingeBellItem {
   id: string;
-  /** The line beside the avatar, such as "Mena replied". */
+  /** The line beside the avatar, such as "Mena replied". Its first word draws the marble. */
   name: string;
-  /** Initials, or any node (an `<img>`), shown in the round avatar. */
-  avatar: ReactNode;
-  /** Avatar fill. A content color: it is the same in light and dark mode. */
-  tint?: string;
+  /** Something else in the round avatar, such as an `<img>`. */
+  avatar?: ReactNode;
 }
 
 export interface HingeBellProps {
@@ -448,8 +447,8 @@ export function HingeBell({
           >
             <span
               aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-[14px] font-semibold text-[#09090b]"
-              style={{ backgroundColor: item.tint ?? "#d8dccf" }}
+              className="size-9 shrink-0 overflow-hidden rounded-full"
+              style={{ backgroundImage: marble(item.name) }}
             >
               {item.avatar}
             </span>

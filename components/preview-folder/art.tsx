@@ -2,54 +2,93 @@ import type { ReactNode } from "react";
 
 export type PreviewArt = { portrait?: ReactNode; landscape: ReactNode };
 
+const BLUE = "#2478ff";
+const NAVY = "#12356f";
+const ORANGE = "#f96a1c";
+const SHADE = "#a9cde8";
+
+const Pine = ({ at, size = 1 }: { at: [number, number]; size?: number }) => (
+  <g transform={`translate(${at.join(" ")}) scale(${size})`}>
+    <circle cx="2.4" cy="4.6" r="10" fill={SHADE} />
+    <path d="M11 0 7.6 2.8 8.4 7.1 4.1 7 1.9 10.8-1.4 8-5.5 9.5-6.2 5.2-10.3 3.8-8.1 0-10.3-3.8-6.2-5.2-5.5-9.5-1.4-8 1.9-10.8 4.1-7 8.4-7.1 7.6-2.8Z" fill="#0c8f66" />
+    <circle cx="-1.3" cy="-1.3" r="4.6" fill="#3cc492" />
+  </g>
+);
+
+const Skier = ({ at }: { at: [number, number] }) => (
+  <g transform={`translate(${at.join(" ")})`}>
+    <path d="M-4.2-9.5-1.7 10.5M1.9-10.5 4.4 9.5" stroke="#18181b" strokeWidth="2.1" strokeLinecap="round" />
+    <ellipse cx="4.2" cy="4.2" rx="8.4" ry="5.2" fill={SHADE} fillOpacity="0.75" />
+    <ellipse rx="8.4" ry="5" fill={ORANGE} />
+    <circle cy="-0.6" r="3.7" fill="#ffd23f" />
+  </g>
+);
+
 export const ART: Record<"cover" | "numbers" | "layout" | "marks" | "motion", PreviewArt> = {
   cover: {
     portrait: (
       <>
-        <path d="M60.72 51.24C68.3415 51.24 74.52 45.0615 74.52 37.44C74.52 29.8185 68.3415 23.64 60.72 23.64C53.0985 23.64 46.92 29.8185 46.92 37.44C46.92 45.0615 53.0985 51.24 60.72 51.24Z" fill="white" />
-        <path d="M0 104V74.88C18.4 55.4667 36.1867 54.7733 53.36 72.8C70.5333 90.8267 83.4133 86.6667 92 60.32V104H0Z" fill="#C9BDA6" />
+        <path d="M18-4C14 26 66 16 62 40C59 54 40 48 43 62M24-4C21 20 72 11 68 40C65 57 46 52 49 62" stroke="#8dbfe6" strokeWidth="2.1" />
+        <Pine at={[78, 20]} size={0.92} />
+        <Pine at={[12, 70]} />
+        <Pine at={[80, 86]} size={0.82} />
+        <Skier at={[46, 66]} />
       </>
     ),
     landscape: (
       <>
-        <path d="M77.88 47.94C87.6554 47.94 95.58 40.0154 95.58 30.24C95.58 20.4646 87.6554 12.54 77.88 12.54C68.1046 12.54 60.18 20.4646 60.18 30.24C60.18 40.0154 68.1046 47.94 77.88 47.94Z" fill="white" />
-        <path d="M0 84V60.48C23.6 44.8 46.4133 44.24 68.44 58.8C90.4667 73.36 106.987 70 118 48.72V84H0Z" fill="#C9BDA6" />
+        <path d="M20-4C16 24 80 12 77 34C75 47 56 42 59 54M26-4C23 18 86 7 83 34C80 50 62 46 65 54" stroke="#8dbfe6" strokeWidth="2.1" />
+        <Pine at={[101, 17]} size={0.92} />
+        <Pine at={[15, 60]} />
+        <Pine at={[106, 67]} size={0.76} />
+        <Skier at={[62, 58]} />
       </>
     ),
   },
   numbers: {
     portrait: (
-      <path d="M16.56 83.2V57.2M35.88 83.2V35.36M56.12 83.2V47.84M75.44 83.2V20.8" strokeWidth="11.04" strokeLinecap="round" stroke="#93A6B3" />
+      <g strokeWidth="11" strokeLinecap="round">
+        <path d="M16.6 83.2V57.2M35.9 83.2V35.4M56.1 83.2V47.8" stroke="white" />
+        <path d="M75.4 83.2V20.8" stroke={ORANGE} />
+      </g>
     ),
     landscape: (
-      <path d="M21.24 67.2V46.2M46.02 67.2V28.56M71.98 67.2V38.64M96.76 67.2V16.8" strokeWidth="14.16" strokeLinecap="round" stroke="#93A6B3" />
+      <g strokeWidth="14" strokeLinecap="round">
+        <path d="M21.2 67.2V46.2M46 67.2V28.6M72 67.2V38.6" stroke="white" />
+        <path d="M96.8 67.2V16.8" stroke={ORANGE} />
+      </g>
     ),
   },
   layout: {
     portrait: (
       <>
-        <path d="M74.52 16.64H17.48C14.9395 16.64 12.88 18.6995 12.88 21.24V49.48C12.88 52.0205 14.9395 54.08 17.48 54.08H74.52C77.0605 54.08 79.12 52.0205 79.12 49.48V21.24C79.12 18.6995 77.0605 16.64 74.52 16.64Z" fill="#A9B196" />
-        <path d="M15.64 69.68H73.6M15.64 85.28H50.6" strokeWidth="5.06" strokeLinecap="round" stroke="white" />
+        <rect x="12.9" y="16.6" width="66.2" height="37.5" rx="4.6" fill={BLUE} />
+        <path d="M15.6 69.7H73.6" stroke="#9dbfe2" strokeWidth="5" strokeLinecap="round" />
+        <path d="M17.6 85.3H40.6" stroke={ORANGE} strokeWidth="9" strokeLinecap="round" />
       </>
     ),
     landscape: (
       <>
-        <path d="M95.58 13.44H22.42C19.1615 13.44 16.52 16.0815 16.52 19.34V37.78C16.52 41.0385 19.1615 43.68 22.42 43.68H95.58C98.8385 43.68 101.48 41.0385 101.48 37.78V19.34C101.48 16.0815 98.8385 13.44 95.58 13.44Z" fill="#A9B196" />
-        <path d="M20.06 56.28H94.4M20.06 68.88H64.9" strokeWidth="6.49" strokeLinecap="round" stroke="white" />
+        <rect x="16.5" y="13.4" width="85" height="30.3" rx="5.9" fill={BLUE} />
+        <path d="M20 55.8H94.4" stroke="#9dbfe2" strokeWidth="6" strokeLinecap="round" />
+        <path d="M22 69.4H46" stroke={ORANGE} strokeWidth="9" strokeLinecap="round" />
       </>
     ),
   },
   marks: {
     landscape: (
       <>
-        <path d="M47.2 67.96C61.5373 67.96 73.16 56.3373 73.16 42C73.16 27.6627 61.5373 16.04 47.2 16.04C32.8627 16.04 21.24 27.6627 21.24 42C21.24 56.3373 32.8627 67.96 47.2 67.96Z" fill="#C39C96" />
-        <path d="M73.16 67.96C87.4973 67.96 99.12 56.3373 99.12 42C99.12 27.6627 87.4973 16.04 73.16 16.04C58.8227 16.04 47.2 27.6627 47.2 42C47.2 56.3373 58.8227 67.96 73.16 67.96Z" fill="white" fillOpacity="0.7" />
+        <circle cx="47.2" cy="42" r="26" fill="white" />
+        <circle cx="73.2" cy="42" r="26" fill={NAVY} fillOpacity="0.88" />
       </>
     ),
   },
   motion: {
     landscape: (
-      <path d="M14.16 58.8C35.4 8.4 53.1 79.8 70.8 37.8C88.5 -4.2 100.3 25.2 106.2 20.16" strokeWidth="5.9" strokeLinecap="round" stroke="#A29FB8" />
+      <>
+        <path d="M14.2 58.8C35.4 8.4 53.1 79.8 70.8 37.8C83 9 92 14 98 18" stroke="white" strokeWidth="5.9" strokeLinecap="round" />
+        <circle cx="102" cy="20.6" r="7" fill={ORANGE} />
+      </>
     ),
   },
 };

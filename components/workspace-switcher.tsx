@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Check, ChevronsUpDown, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { deep, hueOf } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { T_TRAVEL } from "@/lib/motion-tokens";
 
@@ -35,12 +36,10 @@ const TRAVEL = "cubic-bezier(0.45, 0, 0.1, 1)";
 const ENTER = "cubic-bezier(0.25, 0.8, 0.25, 1)";
 const PRESS = "cubic-bezier(0.2, 0, 0, 1)";
 
-function Mark({ name, current }: { name: string; current?: boolean }) {
+function Mark({ name }: { name: string }) {
   return (
-    <span aria-hidden="true" className={cn(
-      "grid size-[26px] shrink-0 place-items-center rounded-[8px] text-[12px] leading-[18px] font-medium transition-colors duration-dl-press",
-      current ? "bg-dl-inverse text-dl-ink-inverse" : "bg-dl-subtle text-dl-ink-muted",
-    )}>
+    <span aria-hidden="true" className="grid size-[26px] shrink-0 place-items-center rounded-[8px] text-[12px] leading-[18px] font-semibold text-white"
+      style={{ background: deep(hueOf(name), 92) }}>
       {name.trim().charAt(0).toUpperCase()}
     </span>
   );
@@ -194,7 +193,7 @@ export function WorkspaceSwitcher({
           className={cn(rowBase, "cursor-pointer", hot === "top" && !open && "bg-dl-subtle")}
         >
           <span ref={topContent} className="flex min-w-0 flex-1 items-center gap-2.5">
-            <Mark name={current.name} current />
+            <Mark name={current.name} />
             <span className="min-w-0 flex-1 truncate font-medium">{current.name}</span>
           </span>
           <span aria-hidden="true" className="relative size-[15px] shrink-0 text-dl-ink-muted">

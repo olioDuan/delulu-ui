@@ -19,13 +19,12 @@ import {
   easeMicro,
   travelEase,
 } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CloseIcon, PhoneIcon, Ring } from "./pill-island/marks";
 
 export interface PillCall {
   name: string;
-  /** Two letters shown in the avatar. Defaults to the initials of `name`. */
-  initials?: string;
 }
 
 export interface PillIslandProps {
@@ -200,14 +199,6 @@ const format = (seconds: number) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 };
 
-const initialsOf = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(part => part[0]!.toUpperCase())
-    .join("");
-
 function Slot({ ch, reduced }: { ch: string; reduced: boolean }) {
   return (
     <span className="relative inline-block">
@@ -275,7 +266,7 @@ export function PillIsland({
   const call = callProp === undefined ? innerCall : callProp;
   const hasCall = call !== null;
   const [shown, setShown] = useState<PillCall | null>(call);
-  if (call && (!shown || call.name !== shown.name || call.initials !== shown.initials)) setShown(call);
+  if (call && (!shown || call.name !== shown.name)) setShown(call);
   const who = shown ?? call;
 
   const [swappedState, setSwapped] = useState(false);
@@ -485,7 +476,6 @@ export function PillIsland({
 
   const time = format(remaining);
   const caller = who?.name ?? "";
-  const initials = who ? (who.initials ?? initialsOf(who.name)) : "";
   const timerActionable = hasCall ? !swapped : !!onTimerPress;
   const timerLabel = hasCall && !swapped ? `Show timer, ${time}` : `Timer, ${time}`;
   const callInteractive = hasCall && !swapped;
@@ -533,10 +523,9 @@ export function PillIsland({
         </motion.div>
         <motion.div
           data-island-avatar=""
-          className="absolute top-[14px] left-0 grid size-[52px] place-items-center rounded-full bg-[#d6d3cd] text-[20px] leading-none font-semibold text-[#09090b]"
-          style={{ x: avatarX, scale: avatarScale, opacity: avatarO }}
+          className="absolute top-[14px] left-0 size-[52px] rounded-full"
+          style={{ x: avatarX, scale: avatarScale, opacity: avatarO, backgroundImage: who ? marble(who.name) : undefined }}
         >
-          {initials}
           <motion.span
             aria-hidden="true"
             data-island-halo=""

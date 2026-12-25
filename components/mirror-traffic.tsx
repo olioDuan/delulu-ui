@@ -173,7 +173,7 @@ export function MirrorTraffic({
   const shown = reading ?? totals;
   const pitch = WIDTH / Math.max(1, count);
   const barWidth = pitch * (2 / 3);
-  const inkMix = `color-mix(in srgb, var(--dl-ink-primary) ${Math.round(pose.ink * 1000) / 10}%, var(--dl-ink-faint))`;
+  const lighter = `color-mix(in srgb, var(--dl-hue-blue) ${42 + Math.round(pose.ink * 580) / 10}%, var(--dl-bg-canvas))`;
 
   function point(event: PointerEvent<HTMLDivElement>) {
     if (event.isTrusted && event.isPrimary === false) return;
@@ -256,9 +256,9 @@ export function MirrorTraffic({
             return (
               <g key={i} data-day={i}>
                 <Bar x={x} width={barWidth} top={below ? pose.line + GAP : pose.line - GAP - h} height={h}
-                  fill={inkMix} opacity={opacity} />
+                  fill={lighter} opacity={opacity} />
                 <Bar x={x} width={barWidth} top={pose.line - GAP - up} height={up}
-                  fill="var(--dl-ink-primary)" opacity={opacity} />
+                  fill="var(--dl-hue-blue)" opacity={opacity} />
               </g>
             );
           })}

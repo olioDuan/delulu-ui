@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Bell, Calendar, Clock, Cloud, Heart, Mail, Music } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { deep } from "@/lib/hues";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { PILL_MAX, TideEngine, dotTransform, itemTransforms } from "./tide-dock/engine";
 import { BASE, BASELINE, BOX_H, BUBBLE_H, ICON, LABEL, RADIUS, maxWidth } from "./tide-dock/tide";
@@ -11,18 +13,20 @@ export interface DockItem {
   /** Shown in the name bubble over the crest, and the button's accessible name. */
   label: string;
   icon: ReactNode;
+  /** The app's own color: its icon wears it, and its tile fills with it once opened. */
+  hue?: string;
 }
 
 const icon = (Icon: typeof Mail) => <Icon size={BASE * ICON} strokeWidth={1.9} aria-hidden />;
 
 export const defaultDockItems: DockItem[] = [
-  { value: "mail", label: "Mail", icon: icon(Mail) },
-  { value: "calendar", label: "Calendar", icon: icon(Calendar) },
-  { value: "weather", label: "Weather", icon: icon(Cloud) },
-  { value: "music", label: "Music", icon: icon(Music) },
-  { value: "health", label: "Health", icon: icon(Heart) },
+  { value: "mail", label: "Mail", icon: icon(Mail), hue: "var(--dl-hue-blue)" },
+  { value: "calendar", label: "Calendar", icon: icon(Calendar), hue: "var(--dl-hue-orange)" },
+  { value: "weather", label: "Weather", icon: icon(Cloud), hue: "var(--dl-hue-green)" },
+  { value: "music", label: "Music", icon: icon(Music), hue: "var(--dl-hue-pink)" },
+  { value: "health", label: "Health", icon: icon(Heart), hue: "var(--dl-hue-violet)" },
   { value: "clock", label: "Clock", icon: icon(Clock) },
-  { value: "alerts", label: "Alerts", icon: icon(Bell) },
+  { value: "alerts", label: "Alerts", icon: icon(Bell), hue: "var(--dl-hue-yellow)" },
 ];
 
 export interface TideDockProps {
@@ -180,11 +184,11 @@ export function TideDock({
             style={{ borderRadius: BASE * RADIUS }} />
           <span aria-hidden data-tide-face=""
             className="absolute inset-0 origin-bottom bg-dl-inverse shadow-[0_7.2px_9.9px_rgb(0_0_0/0.08)]"
-            style={{ borderRadius: BASE * RADIUS, opacity: i === opened ? 1 : 0, transition: `opacity var(--dl-motion-${i === opened ? "enter" : "exit"})` }} />
-          <span aria-hidden data-tide-icon="" className="absolute inset-0 grid place-items-center text-dl-ink-primary">
+            style={{ background: item.hue && deep(item.hue, 94), borderRadius: BASE * RADIUS, opacity: i === opened ? 1 : 0, transition: `opacity var(--dl-motion-${i === opened ? "enter" : "exit"})` }} />
+          <span aria-hidden data-tide-icon="" className="absolute inset-0 grid place-items-center text-dl-ink-primary" style={{ color: item.hue }}>
             {item.icon}
           </span>
-          <span aria-hidden data-tide-icon="" className="absolute inset-0 grid place-items-center text-dl-ink-inverse"
+          <span aria-hidden data-tide-icon="" className={cn("absolute inset-0 grid place-items-center", item.hue ? "text-white" : "text-dl-ink-inverse")}
             style={{ opacity: i === opened ? 1 : 0, transition: `opacity var(--dl-motion-${i === opened ? "enter" : "exit"})` }}>
             {item.icon}
           </span>

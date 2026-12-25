@@ -1,6 +1,6 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">138 React components built around small interactions. See them all at <a href="https://delulu-ui.com">delulu-ui.com</a>.</p>
+<p align="center">144 React components built around small interactions. See them all at <a href="https://delulu-ui.com">delulu-ui.com</a>.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>

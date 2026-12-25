@@ -92,27 +92,8 @@ export function pickStop(h: number, velocity: number, heights: Record<PeekStop, 
 
 export const PARALLAX = 0.22;
 
-const SKY = "#C9D8E6";
-const SUN = "#F4F9FD";
-const FAR = "#8FB0C9";
-const NEAR = "#3F617B";
-
-function Landscape() {
-  return (
-    <>
-      <span className="absolute inset-x-0 bottom-full h-24" style={{ background: SKY }} />
-      <span className="absolute inset-x-0 top-[calc(100%-2px)] h-32" style={{ background: NEAR }} />
-      <span className="absolute size-[68px] rounded-full" style={{ background: SUN, left: "calc(69% - 34px)", top: "13%" }} />
-      <svg
-        viewBox="0 136 460 204"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 block h-[60%] w-full"
-      >
-        <path d="M0 176C80 137.333 163.333 134.667 250 168C336.667 201.333 406.667 194 460 146V340H0V176Z" fill={FAR} />
-        <path d="M0 238C106.667 198 260 200 460 244V340H0V238Z" fill={NEAR} />
-      </svg>
-    </>
-  );
+function Picture() {
+  return <img src="/peek-sheet/trail.svg" alt="" draggable={false} className="absolute inset-x-0 -top-24 h-[calc(100%+14rem)] w-full max-w-none object-cover" />;
 }
 
 function cutPicture(h: number, lift: number) {
@@ -673,10 +654,10 @@ export function PeekSheet({
           aria-hidden="true"
           data-part="picture"
           className="absolute inset-0 [clip-path:inset(-96px_0px_var(--cut)_0px)] @min-[481px]:[clip-path:none]"
-          style={{ background: SKY, "--cut": cutPicture(heights[defaultStop], 0), pointerEvents: atRest ? "none" : "auto" } as CSSProperties}
+          style={{ "--cut": cutPicture(heights[defaultStop], 0), pointerEvents: atRest ? "none" : "auto" } as CSSProperties}
           onClick={onPictureClick}
         >
-          <Landscape />
+          <Picture />
         </div>
       </div>
       <div

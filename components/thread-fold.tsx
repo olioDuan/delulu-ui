@@ -4,14 +4,12 @@ import { animate, motion, useMotionValue, useTransform, type AnimationPlaybackCo
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { EASE_ENTER, T_ENTER, T_EXIT, T_TRAVEL, travelEase } from "@/lib/motion-tokens";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface ThreadPerson {
   name: string;
-  initials: string;
   text: string;
-  /** Avatar fill. A content color, the same in both themes. */
-  color?: string;
 }
 
 export interface ThreadEdit {
@@ -31,9 +29,9 @@ export interface ThreadFoldProps {
   className?: string;
 }
 
-const COMMENT: ThreadPerson = { name: "Mena", initials: "MO", text: "Can the header be shorter?", color: "#d8dccf" };
+const COMMENT: ThreadPerson = { name: "Mena", text: "Can the header be shorter?" };
 const REPLIES: readonly ThreadReply[] = [
-  { name: "Mina", initials: "MP", text: "Yes, 48 is plenty.", color: "#d6d3cd" },
+  { name: "Mina", text: "Yes, 48 is plenty." },
   { name: "Agent", change: { from: "72", to: "48" } },
 ];
 
@@ -110,7 +108,6 @@ function Avatar({ frame, veil, index, reply }: { frame: MotionValue<Frame>; veil
   });
   const fill = useTransform(frame, f => f.avatars[index]?.fill ?? 1);
   const gap = useTransform(frame, f => f.avatars[index]?.gap ?? 1);
-  const ink = useTransform(frame, f => f.avatars[index]?.ink ?? 0);
   const spark = useTransform(frame, f => {
     const a = f.avatars[index];
     return a ? lerp(13 / 17, 1, (a.scale - STACKED) / (1 - STACKED)) / (a.scale * a.fill) : 1;
@@ -126,18 +123,16 @@ function Avatar({ frame, veil, index, reply }: { frame: MotionValue<Frame>; veil
       <motion.span className={cn("absolute inset-0 rounded-full bg-dl-subtle", PAINTED)} style={{ scale: gap }} />
       <motion.span
         className={cn(
-          "absolute inset-0 grid place-items-center rounded-full text-[14px] leading-[17px] font-semibold",
-          edit ? "bg-dl-inverse text-dl-ink-inverse" : "text-[#09090b]",
+          "absolute inset-0 grid place-items-center rounded-full",
+          edit && "bg-dl-inverse text-dl-ink-inverse",
           PAINTED,
         )}
-        style={{ scale: fill, backgroundColor: edit ? undefined : (reply.color ?? "#d6d3cd") }}
+        style={{ scale: fill, backgroundImage: edit ? undefined : marble(reply.name) }}
       >
-        {edit ? (
+        {edit && (
           <motion.span className={cn("grid place-items-center", PAINTED)} style={{ scale: spark }}>
             <Spark size={17} className="bg-current" />
           </motion.span>
-        ) : (
-          <motion.span className={PAINTED} style={{ opacity: ink }}>{reply.initials}</motion.span>
         )}
       </motion.span>
     </motion.span>
@@ -279,10 +274,7 @@ export function ThreadFold({
         toggle(false);
       }}
     >
-      <span aria-hidden="true" className="absolute top-0.5 left-0 grid size-9 place-items-center rounded-full text-[14px] leading-[17px] font-semibold text-[#09090b]"
-        style={{ backgroundColor: comment.color ?? "#d8dccf" }}>
-        {comment.initials}
-      </span>
+      <span aria-hidden="true" className="absolute top-0.5 left-0 size-9 rounded-full" style={{ backgroundImage: marble(comment.name) }} />
       <span className="absolute top-0 left-[50px] w-[280px]">
         <span className={name}>{comment.name}</span>
         <span className={cn(body, "text-dl-ink-secondary")}>{comment.text}</span>

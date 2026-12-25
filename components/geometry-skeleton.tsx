@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_ENTER, EASE_EXIT, T_ENTER, T_EXIT } from "@/lib/motion-tokens";
 import { cn } from "@/lib/cn";
+import { marble } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type SkeletonRowStatus = "loading" | "ready" | "failed";
@@ -26,9 +27,6 @@ export interface GeometrySkeletonProps {
   "aria-label"?: string;
   className?: string;
 }
-
-const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]?.toUpperCase()).join("");
 
 type Show = "bar" | "text" | "none";
 
@@ -95,8 +93,8 @@ function Avatar({ name, show, settle, index, still }: {
   still: boolean;
 }) {
   return (
-    <span aria-hidden="true" className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-dl-subtle text-[12px] leading-4 font-medium text-dl-ink-muted">
-      <span style={fade(show === "text", 240, 0, show === "text" ? settle : 0)}>{initials(name)}</span>
+    <span aria-hidden="true" className="relative size-8 shrink-0 overflow-hidden rounded-full bg-dl-subtle">
+      <span className="absolute inset-0" style={{ ...fade(show === "text", 240, 0, show === "text" ? settle : 0), backgroundImage: marble(name) }} />
       <span data-bar="" className="absolute inset-0" style={fade(show === "bar", 240, 170, show === "bar" ? 0 : settle)}>
         <Fill index={index} breathe={!still && show === "bar"} />
       </span>

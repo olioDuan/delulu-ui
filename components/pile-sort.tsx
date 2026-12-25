@@ -27,10 +27,10 @@ export interface PileSortProps {
 }
 
 export const DEFAULT_ITEMS: readonly PileSortItem[] = [
-  { id: "rent", label: "Rent", tint: "#c7d2da" },
-  { id: "dentist", label: "Dentist", tint: "#e7d3e0" },
-  { id: "passport", label: "Passport", tint: "#f3dcc0" },
-  { id: "flights", label: "Flights", tint: "#dfe3cf" },
+  { id: "rent", label: "Rent", tint: "var(--dl-hue-blue)" },
+  { id: "dentist", label: "Dentist", tint: "var(--dl-hue-pink)" },
+  { id: "passport", label: "Passport", tint: "var(--dl-hue-orange)" },
+  { id: "flights", label: "Flights", tint: "var(--dl-hue-green)" },
 ];
 
 export const ROW_W = 290;
@@ -684,7 +684,7 @@ function Row({
       </motion.span>
       <motion.span aria-hidden data-part="content" className="relative flex h-full items-center gap-[14px] px-[18px]"
         style={{ opacity: contentAlpha, x: contentX }}>
-        <span className="size-6 shrink-0 rounded-full" style={{ backgroundColor: item.tint }} />
+        <span className="mx-0.5 size-5 shrink-0 rounded-[7px]" style={{ backgroundColor: item.tint }} />
         <span className="text-[17px] leading-[21px] font-semibold whitespace-nowrap text-dl-ink-primary">{item.label}</span>
       </motion.span>
       <motion.span aria-hidden data-part="count"

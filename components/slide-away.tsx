@@ -8,16 +8,13 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { EASE_ENTER, EASE_EXIT, T_ENTER, T_EXIT } from "@/lib/motion-tokens";
+import { glass, gloss } from "@/lib/marble";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type SlideAwayItem = {
   id: string;
   name: string;
   message: string;
-  /** Two letters drawn on the avatar. */
-  initials: string;
-  /** The avatar's fill, a content color that stays the same in both themes. */
-  tint: string;
 };
 
 export interface SlideAwayProps {
@@ -37,9 +34,9 @@ export interface SlideAwayHandle {
 }
 
 export const DEFAULT_ITEMS: readonly SlideAwayItem[] = [
-  { id: "mp", name: "Mina Park", message: "The door code changed", initials: "MP", tint: "#d6d3cd" },
-  { id: "tk", name: "Theo King", message: "Running ten late", initials: "TK", tint: "#c7d2da" },
-  { id: "al", name: "Ana Lopez", message: "Got the tickets", initials: "AL", tint: "#dfe3cf" },
+  { id: "mp", name: "Mina Park", message: "The door code changed" },
+  { id: "tk", name: "Theo King", message: "Running ten late" },
+  { id: "al", name: "Ana Lopez", message: "Got the tickets" },
 ];
 
 export const ROW_W = 316;
@@ -814,6 +811,8 @@ function Row({
   const binScale = useTransform(() => lerp(0.7 + 0.3 * binOpacity(left()), 1.18, fill.get()));
   const stretch = useTransform(right);
   const avatarClip = useTransform(() => `inset(0px ${STRETCH_MAX - right()}px 0px 0px round ${AVATAR / 2}px)`);
+  const trackAlpha = useTransform(() => Math.min(1, right() / 4));
+  const roll = useTransform(() => (right() / (AVATAR / 2)) * (180 / Math.PI));
   const pinAlpha = useTransform(() => pinOpacity(right()));
   const badgeScale = useTransform(() => (reduced ? 1 : badge.get()));
   const badgeAlpha = useTransform(() => (reduced ? badge.get() : Math.min(1, badge.get() * 4)));
@@ -849,15 +848,15 @@ function Row({
         style={{ left: -CAP_OUT, width: CAP_W, height: ROW_H, opacity: shown }} />
       <div className="relative flex h-full items-center gap-[14px]">
         <span aria-hidden className="relative size-[44px] shrink-0">
-          <motion.span data-part="avatar" className="absolute top-0 left-0 h-[44px]"
-            style={{ width: AVATAR + STRETCH_MAX, backgroundColor: item.tint, clipPath: avatarClip }} />
-          <motion.span data-part="pin" className="absolute top-[12px] left-[12px] flex size-5 text-[#09090b]"
+          <motion.span data-part="avatar" className="absolute top-0 left-0 h-[44px] bg-dl-canvas"
+            style={{ width: AVATAR + STRETCH_MAX, clipPath: avatarClip, opacity: trackAlpha }} />
+          <motion.span data-part="pin" className="absolute top-[12px] left-[12px] flex size-5 text-dl-ink-primary"
             style={{ opacity: pinAlpha, scale: pinScale }}>
             <PinIcon size={20} strokeWidth={2} aria-hidden />
           </motion.span>
-          <motion.span className="absolute inset-0 flex items-center justify-center text-[17px] font-semibold text-[#09090b]"
-            style={{ x: stretch }}>
-            {item.initials}
+          <motion.span className="absolute inset-0" style={{ x: stretch }}>
+            <motion.span className="absolute inset-0 rounded-full" style={{ backgroundImage: glass(item.name), rotate: roll }} />
+            <span className="absolute inset-0 rounded-full" style={{ backgroundImage: gloss(item.name) }} />
           </motion.span>
           <motion.span data-part="badge" className="absolute top-[30px] left-[30px] flex size-5 items-center justify-center rounded-full bg-dl-inverse text-dl-ink-inverse"
             style={{ scale: badgeScale, opacity: badgeAlpha }}>
