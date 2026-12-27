@@ -1,0 +1,46 @@
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.content {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+.content[data-state="open"] {
+  animation: menu-in var(--dl-motion-enter-duration) var(--dl-motion-enter-ease) both;
+}
+
+.content[data-state="closed"] {
+  animation: menu-out var(--dl-motion-exit-duration) var(--dl-motion-exit-ease) both;
+  pointer-events: none;
+}
+
+.content[data-reduced="true"][data-state="open"] {
+  animation: menu-fade-in var(--dl-motion-exit-duration) var(--dl-motion-exit-ease) both;
+}
+
+.content[data-reduced="true"][data-state="closed"] {
+  animation: menu-fade-out var(--dl-motion-exit-duration) var(--dl-motion-exit-ease) both;
+}
