@@ -1,13 +1,14 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">小さなインタラクションを軸にした 164 の React コンポーネントです。すべて <a href="https://delulu-ui.com/ja">delulu-ui.com</a> で見られます。</p>
+<h3 align="center">つい触りたくなる React コンポーネント</h3>
+
+<p align="center">全部で 164 個、すべて無料です。Git グラフ、座席表、ウォレット、カレンダー、チャート、AI パネルなど、<br>どれも小さなインタラクションをひとつ軸にしています。コマンドひとつで、コードはあなたのものです。</p>
+
+<p align="center"><a href="https://delulu-ui.com/ja"><b>delulu-ui.com ですべて試す</b></a></p>
 
 <p align="center">
-  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
-  <a href="#インストール"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
-  <a href="#インストール"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
 </p>
 
 <p align="center">
@@ -54,6 +55,21 @@ npx shadcn@latest add https://delulu-ui.com/r/pocket-wallet.json
 ```
 
 `pocket-wallet` は、[components](../components) にある好きなファイル名に置き換えてください。
+
+## 収録内容
+
+| カテゴリ | 数 | たとえば |
+| --- | ---: | --- |
+| [データ](https://delulu-ui.com/ja#data-display) | 39 | Git グラフ、支出の流れ、一括操作の表、年間ヒートマップ、カンバン、音楽プレーヤー |
+| [入力](https://delulu-ui.com/ja#form-inputs) | 33 | ショートカット登録、一日の予定、カラーホイール、住所検索、期間選択、クレジットカード |
+| [コントロール](https://delulu-ui.com/ja#selection-controls) | 22 | ウォレット、座席表、価格帯、チェックリスト、フィルター、通知設定 |
+| [エージェント](https://delulu-ui.com/ja#ai-agents) | 18 | 実行タイムライン、承認リスト、プロンプト入力、ツール呼び出し、コンテキスト量、出典つき回答 |
+| [フィードバック](https://delulu-ui.com/ja#feedback) | 14 | 着信表示、トースト、設定ステップ、評価、スケルトン、空の状態 |
+| [アクション](https://delulu-ui.com/ja#actions) | 14 | マージボタン、リアクション、コマンドのコピー、長押しで確認、カラーパレット、投票 |
+| [ナビゲーション](https://delulu-ui.com/ja#navigation) | 13 | コマンドメニュー、Dock、ページ送り、ワークスペース切り替え、サイドバー、タブ |
+| [オーバーレイ](https://delulu-ui.com/ja#overlays) | 11 | 地図シート、共有パネル、メニュー、ダイアログ、ヒント、Cookie のお知らせ |
+
+プロジェクトで使うことになったら、スターを付けてもらえると次の人が見つけやすくなります。
 
 ## ライセンス
 

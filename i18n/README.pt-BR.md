@@ -1,13 +1,14 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">164 componentes React pensados em torno de pequenas interações. Veja todos em <a href="https://delulu-ui.com/pt">delulu-ui.com</a>.</p>
+<h3 align="center">Componentes React com os quais dá vontade de brincar</h3>
+
+<p align="center">São 164, todos grátis. Grafos do Git, mapas de assentos, carteiras, calendários, gráficos e painéis de IA,<br>cada um criado em torno de uma pequena interação. Um comando, e o código é seu.</p>
+
+<p align="center"><a href="https://delulu-ui.com/pt"><b>Experimente todos em delulu-ui.com</b></a></p>
 
 <p align="center">
-  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
   <a href="#instalação"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
-  <a href="#instalação"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
-  <a href="#instalação"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
 </p>
 
 <p align="center">
@@ -54,6 +55,21 @@ npx shadcn@latest add https://delulu-ui.com/r/pocket-wallet.json
 ```
 
 Troque `pocket-wallet` por qualquer nome de arquivo em [components](../components).
+
+## O que tem aqui
+
+| Categoria | Quantidade | Por exemplo |
+| --- | ---: | --- |
+| [Dados](https://delulu-ui.com/pt#data-display) | 39 | Grafo do Git, fluxo de gastos, tabela com ações em lote, mapa de calor anual, kanban, player de música |
+| [Campos](https://delulu-ui.com/pt#form-inputs) | 33 | Gravador de atalhos, agenda do dia, roda de cores, busca de endereço, intervalo de datas, cartão de crédito |
+| [Controles](https://delulu-ui.com/pt#selection-controls) | 22 | Carteira, mapa de assentos, faixa de preço, lista de tarefas, filtros, ajustes de notificações |
+| [Agentes](https://delulu-ui.com/pt#ai-agents) | 18 | Linha do tempo de execução, aprovações, caixa de prompt, chamadas de ferramentas, uso de contexto, resposta com fontes |
+| [Feedback](https://delulu-ui.com/pt#feedback) | 14 | Chamada recebida, notificações, etapas de configuração, avaliação, esqueleto de carregamento, estado vazio |
+| [Ações](https://delulu-ui.com/pt#actions) | 14 | Botão de merge, reações, copiar comando, segurar para confirmar, paleta de cores, voto |
+| [Navegação](https://delulu-ui.com/pt#navigation) | 13 | Menu de comandos, dock, virar páginas, troca de workspace, barra lateral, abas |
+| [Sobreposições](https://delulu-ui.com/pt#overlays) | 11 | Painel de mapa, painel de compartilhamento, menus, diálogo, dicas, aviso de cookies |
+
+Se algum deles for parar no seu projeto, uma estrela ajuda a próxima pessoa a encontrá-lo.
 
 ## Licença
 

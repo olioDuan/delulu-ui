@@ -1,13 +1,14 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">작은 인터랙션을 중심으로 만든 React 컴포넌트 164개입니다. <a href="https://delulu-ui.com/ko">delulu-ui.com</a>에서 모두 볼 수 있습니다.</p>
+<h3 align="center">자꾸 만져 보고 싶은 React 컴포넌트</h3>
+
+<p align="center">모두 164개, 전부 무료입니다. Git 그래프, 좌석 배치도, 지갑, 캘린더, 차트, AI 패널까지<br>하나하나 작은 인터랙션을 중심으로 만들었습니다. 명령어 한 줄이면 코드는 여러분의 것입니다.</p>
+
+<p align="center"><a href="https://delulu-ui.com/ko"><b>delulu-ui.com에서 모두 써 보기</b></a></p>
 
 <p align="center">
-  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
   <a href="#설치"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
-  <a href="#설치"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
-  <a href="#설치"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
 </p>
 
 <p align="center">
@@ -54,6 +55,21 @@ npx shadcn@latest add https://delulu-ui.com/r/pocket-wallet.json
 ```
 
 `pocket-wallet` 자리에 [components](../components)에 있는 파일 이름을 넣으면 됩니다.
+
+## 무엇이 들어 있나요
+
+| 카테고리 | 개수 | 예시 |
+| --- | ---: | --- |
+| [데이터](https://delulu-ui.com/ko#data-display) | 39 | Git 그래프, 지출 흐름, 일괄 처리 표, 연간 히트맵, 칸반, 음악 플레이어 |
+| [입력](https://delulu-ui.com/ko#form-inputs) | 33 | 단축키 등록, 하루 일정, 색상 휠, 주소 검색, 기간 선택, 신용카드 |
+| [컨트롤](https://delulu-ui.com/ko#selection-controls) | 22 | 지갑, 좌석 배치도, 가격 범위, 체크리스트, 필터, 알림 설정 |
+| [에이전트](https://delulu-ui.com/ko#ai-agents) | 18 | 실행 타임라인, 승인 목록, 프롬프트 입력창, 도구 호출, 컨텍스트 사용량, 출처가 있는 답변 |
+| [피드백](https://delulu-ui.com/ko#feedback) | 14 | 전화 알림, 토스트, 설정 단계, 평가, 로딩 스켈레톤, 빈 화면 |
+| [액션](https://delulu-ui.com/ko#actions) | 14 | 병합 버튼, 이모지 반응, 명령어 복사, 길게 눌러 확인, 색상 팔레트, 추천 |
+| [내비게이션](https://delulu-ui.com/ko#navigation) | 13 | 명령 메뉴, 독, 페이지 넘기기, 워크스페이스 전환, 사이드바, 탭 |
+| [오버레이](https://delulu-ui.com/ko#overlays) | 11 | 지도 시트, 공유 패널, 메뉴, 대화상자, 도움말, 쿠키 안내 |
+
+프로젝트에 쓰게 되었다면 스타를 눌러 주세요. 다음 사람이 찾는 데 도움이 됩니다.
 
 ## 라이선스
 

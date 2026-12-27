@@ -1,13 +1,14 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">164 个以小交互为核心的 React 组件，在 <a href="https://delulu-ui.com/zh">delulu-ui.com</a> 可以看到全部。</p>
+<h3 align="center">让人忍不住想玩一下的 React 组件</h3>
+
+<p align="center">一共 164 个，全部免费。Git 分支图、选座、钱包、日历、图表、AI 面板，<br>每个都围绕一个小交互来做。一条命令装进项目，代码就归你。</p>
+
+<p align="center"><a href="https://delulu-ui.com/zh"><b>去 delulu-ui.com 全部试一遍</b></a></p>
 
 <p align="center">
-  <a href="https://github.com/olioDuan/delulu-ui/stargazers"><img src="https://img.shields.io/github/stars/olioDuan/delulu-ui?style=flat&amp;logo=github" alt="GitHub stars"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19"></a>
-  <a href="#安装"><img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4"></a>
-  <a href="#安装"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
 </p>
 
 <p align="center">
@@ -54,6 +55,21 @@ npx shadcn@latest add https://delulu-ui.com/r/pocket-wallet.json
 ```
 
 把 `pocket-wallet` 换成 [components](../components) 里的任意文件名就行。
+
+## 都有什么
+
+| 分类 | 数量 | 比如 |
+| --- | ---: | --- |
+| [数据](https://delulu-ui.com/zh#data-display) | 39 | Git 分支图、花销流向、批量表格、全年热力图、看板、音乐播放器 |
+| [输入](https://delulu-ui.com/zh#form-inputs) | 33 | 快捷键录入、日程安排、色盘、地址搜索、日期范围、银行卡 |
+| [控件](https://delulu-ui.com/zh#selection-controls) | 22 | 钱包、选座、价格区间、清单、筛选、通知设置 |
+| [Agent](https://delulu-ui.com/zh#ai-agents) | 18 | 运行时间线、审批、提示词输入框、工具调用、上下文用量、带引用的回答 |
+| [反馈](https://delulu-ui.com/zh#feedback) | 14 | 来电浮岛、消息提示、步骤进度、打分、加载骨架、空状态 |
+| [操作](https://delulu-ui.com/zh#actions) | 14 | 合并按钮、表情回应、复制命令、长按确认、配色、投票 |
+| [导航](https://delulu-ui.com/zh#navigation) | 13 | 命令菜单、程序坞、翻页、工作区切换、侧边栏、标签页 |
+| [浮层](https://delulu-ui.com/zh#overlays) | 11 | 地图抽屉、分享面板、菜单、对话框、提示、Cookie 提醒 |
+
+如果哪个用进了你的项目，点个 star，能帮下一个人找到它。
 
 ## 许可证
 
