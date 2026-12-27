@@ -1,6 +1,10 @@
 <h1 align="center">delulu-ui</h1>
 
-<p align="center">164 React components built around small interactions. See them all at <a href="https://delulu-ui.com">delulu-ui.com</a>.</p>
+<h3 align="center">React components people want to play with.</h3>
+
+<p align="center">164 of them, all free. Git graphs, seat maps, wallets, calendars, charts and AI panels,<br>each built around one small interaction. One command, and the code is yours.</p>
+
+<p align="center"><a href="https://delulu-ui.com"><b>Try them all on delulu-ui.com</b></a></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/olioDuan/delulu-ui" alt="MIT license"></a>
@@ -52,6 +56,21 @@ npx shadcn@latest add https://delulu-ui.com/r/pocket-wallet.json
 ```
 
 Swap `pocket-wallet` for any file name in [components](components).
+
+## What’s inside
+
+| Category | Count | For example |
+| --- | ---: | --- |
+| [Data](https://delulu-ui.com/#data-display) | 39 | Git graph, spending flow, bulk table, year heatmap, kanban, music player |
+| [Inputs](https://delulu-ui.com/#form-inputs) | 33 | Shortcut recorder, day planner, color wheel, address search, date range, credit card |
+| [Controls](https://delulu-ui.com/#selection-controls) | 22 | Wallet, seat map, price range, checklist, filters, notification settings |
+| [Agents](https://delulu-ui.com/#ai-agents) | 18 | Run timeline, approval inbox, prompt box, tool calls, context meter, cited answer |
+| [Feedback](https://delulu-ui.com/#feedback) | 14 | Call island, toasts, setup steps, rating, loading skeleton, empty state |
+| [Actions](https://delulu-ui.com/#actions) | 14 | Merge button, reactions, copy command, hold to confirm, color palette, upvote |
+| [Navigation](https://delulu-ui.com/#navigation) | 13 | Command menu, dock, page turner, workspace switcher, sidebar, tabs |
+| [Overlays](https://delulu-ui.com/#overlays) | 11 | Map sheet, share panel, menus, dialog, tips, cookie notice |
+
+If one of them ends up in your project, a star helps the next person find it.
 
 ## License
 
