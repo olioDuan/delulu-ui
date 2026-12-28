@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
-import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { EASE_TRAVEL, T_EXIT, T_TRAVEL } from "@/lib/motion-tokens";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -93,9 +93,12 @@ export function SkySwitch({
     }
   }
 
-  const releaseOnBlur = useEffectEvent(() => release());
+  const releaseOnBlur = useRef(release);
   useEffect(() => {
-    const blur = () => releaseOnBlur();
+    releaseOnBlur.current = release;
+  });
+  useEffect(() => {
+    const blur = () => releaseOnBlur.current();
     window.addEventListener("blur", blur);
     return () => window.removeEventListener("blur", blur);
   }, []);

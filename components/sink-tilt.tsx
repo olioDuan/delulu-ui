@@ -3,7 +3,6 @@
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import {
   useEffect,
-  useEffectEvent,
   useRef,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
@@ -236,22 +235,26 @@ export function SinkTilt({ layers, src, onClick, "aria-label": label = "Koi pond
     onClick?.();
   }
 
-  const roam = useEffectEvent((event: PointerEvent) => {
+  const roam = (event: PointerEvent) => {
     if (!event.isTrusted || event.pointerType === "touch") return;
     if (root.current?.contains(event.target as Node)) return;
     if (!near(event.clientX, event.clientY) && mouse.current) settle();
-  });
-  const scrolled = useEffectEvent(() => {
+  };
+  const scrolled = () => {
     if (mouse.current && !near(mouse.current.x, mouse.current.y)) settle();
-  });
-  const gone = useEffectEvent(() => {
+  };
+  const gone = () => {
     if (mouse.current) settle();
+  };
+  const latest = useRef({ roam, scrolled, gone });
+  useEffect(() => {
+    latest.current = { roam, scrolled, gone };
   });
   useEffect(() => {
     const page = document.documentElement;
-    const move = (event: PointerEvent) => roam(event);
-    const scroll = () => scrolled();
-    const away = () => gone();
+    const move = (event: PointerEvent) => latest.current.roam(event);
+    const scroll = () => latest.current.scrolled();
+    const away = () => latest.current.gone();
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", scroll, { passive: true, capture: true });
     window.addEventListener("blur", away);

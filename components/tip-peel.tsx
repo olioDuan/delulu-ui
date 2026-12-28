@@ -2,7 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
-import { useEffect, useEffectEvent, useRef, useState, type PointerEvent as ReactPointer } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointer } from "react";
 import { T_ENTER, T_EXIT, T_PRESS, T_TRAVEL, easeMicro } from "@/lib/motion-tokens";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -222,7 +222,7 @@ export function TipPeel({ tips, onChange, onClose }: TipPeelProps) {
       onClose?.();
     }
   }
-  const shortcut = useEffectEvent((e: KeyboardEvent) => {
+  const shortcut = (e: KeyboardEvent) => {
     if (e.isTrusted && e.key === "Escape" && root.current?.contains(document.activeElement)) {
       e.preventDefault();
       e.stopPropagation();
@@ -250,6 +250,10 @@ export function TipPeel({ tips, onChange, onClose }: TipPeelProps) {
     if (e.key.toLowerCase() !== current.key.toLowerCase() || e.shiftKey !== !!current.shift) return;
     setPressed(true);
     timer.current = window.setTimeout(() => turn(1), T_PRESS * 1000);
+  };
+  const latest = useRef(shortcut);
+  useEffect(() => {
+    latest.current = shortcut;
   });
   useEffect(() => {
     const el = root.current;
@@ -261,7 +265,7 @@ export function TipPeel({ tips, onChange, onClose }: TipPeelProps) {
   useEffect(() => {
     const el = root.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const key = (e: KeyboardEvent) => shortcut(e);
+    const key = (e: KeyboardEvent) => latest.current(e);
     const observer = new IntersectionObserver((entries) => {
       if (entries.at(-1)?.isIntersecting) window.addEventListener("keydown", key, true);
       else window.removeEventListener("keydown", key, true);

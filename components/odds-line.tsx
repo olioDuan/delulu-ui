@@ -5,7 +5,7 @@ import {
   type AnimationPlaybackControls, type MotionValue,
 } from "motion/react";
 import {
-  useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState,
+  useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
   type KeyboardEvent, type PointerEvent,
 } from "react";
 import { EASE_ENTER, EASE_EXIT, EASE_PRESS, T_ENTER, T_EXIT, T_PRESS, T_TRAVEL } from "@/lib/motion-tokens";
@@ -290,15 +290,18 @@ export function OddsLine({
   }
 
   const looking = index !== null;
-  const gone = useEffectEvent(release);
+  const gone = useRef(release);
+  useLayoutEffect(() => {
+    gone.current = release;
+  });
   useEffect(() => {
     if (!looking) return;
     const away = () => {
-      if (scrub.current?.kind === "pointer") gone();
+      if (scrub.current?.kind === "pointer") gone.current();
     };
     const up = (event: globalThis.PointerEvent) => {
       const s = scrub.current;
-      if (s?.kind === "pointer" && s.touch && s.id === event.pointerId) gone();
+      if (s?.kind === "pointer" && s.touch && s.id === event.pointerId) gone.current();
     };
     const move = (event: globalThis.PointerEvent) => {
       if (!event.isTrusted || event.pointerType === "touch") return;
