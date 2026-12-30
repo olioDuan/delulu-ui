@@ -2,7 +2,7 @@
 
 <h3 align="center">React-Komponenten, mit denen man gern spielt</h3>
 
-<p align="center">164 Stück, alle kostenlos. Git-Graphen, Sitzpläne, Wallets, Kalender, Diagramme und KI-Panels,<br>jede rund um eine kleine Interaktion gebaut. Ein Befehl, und der Code gehört dir.</p>
+<p align="center">174 Stück, alle kostenlos. Git-Graphen, Sitzpläne, Wallets, Kalender, Diagramme und KI-Panels,<br>jede rund um eine kleine Interaktion gebaut. Ein Befehl, und der Code gehört dir.</p>
 
 <p align="center"><a href="https://delulu-ui.com/de"><b>Alle ausprobieren auf delulu-ui.com</b></a></p>
 
@@ -25,28 +25,31 @@
 <p align="center"><a
   href="https://delulu-ui.com/de/c/pocket-wallet"><img src="../media/pocket-wallet.gif" width="274" alt="Pocket Wallet"></a><a
   href="https://delulu-ui.com/de/c/braid-merge"><img src="../media/braid-merge.gif" width="274" alt="Braid Merge"></a><a
+  href="https://delulu-ui.com/de/c/shop-front"><img src="../media/shop-front.gif" width="274" alt="Shop Front"></a><a
   href="https://delulu-ui.com/de/c/row-gather"><img src="../media/row-gather.gif" width="274" alt="Row Gather"></a><a
   href="https://delulu-ui.com/de/c/key-pluck"><img src="../media/key-pluck.gif" width="274" alt="Key Pluck"></a><a
+  href="https://delulu-ui.com/de/c/alarm-turn"><img src="../media/alarm-turn.gif" width="274" alt="Alarm Turn"></a><a
   href="https://delulu-ui.com/de/c/spend-shift"><img src="../media/spend-shift.gif" width="274" alt="Spend Shift"></a><a
   href="https://delulu-ui.com/de/c/cell-thread"><img src="../media/cell-thread.gif" width="274" alt="Cell Thread"></a><a
   href="https://delulu-ui.com/de/c/seat-pair"><img src="../media/seat-pair.gif" width="274" alt="Seat Pair"></a><a
+  href="https://delulu-ui.com/de/c/refill-tank"><img src="../media/refill-tank.gif" width="274" alt="Refill Tank"></a><a
   href="https://delulu-ui.com/de/c/agent-score"><img src="../media/agent-score.gif" width="274" alt="Agent Score"></a><a
   href="https://delulu-ui.com/de/c/day-nudge"><img src="../media/day-nudge.gif" width="274" alt="Day Nudge"></a><a
   href="https://delulu-ui.com/de/c/swatch-bloom"><img src="../media/swatch-bloom.gif" width="274" alt="Swatch Bloom"></a><a
+  href="https://delulu-ui.com/de/c/two-hills"><img src="../media/two-hills.gif" width="274" alt="Two Hills"></a><a
   href="https://delulu-ui.com/de/c/word-fork"><img src="../media/word-fork.gif" width="274" alt="Word Fork"></a><a
   href="https://delulu-ui.com/de/c/tag-string"><img src="../media/tag-string.gif" width="274" alt="Tag String"></a><a
+  href="https://delulu-ui.com/de/c/tool-leash"><img src="../media/tool-leash.gif" width="274" alt="Tool Leash"></a><a
   href="https://delulu-ui.com/de/c/layer-drop"><img src="../media/layer-drop.gif" width="274" alt="Layer Drop"></a><a
   href="https://delulu-ui.com/de/c/shelf-pull"><img src="../media/shelf-pull.gif" width="274" alt="Shelf Pull"></a><a
   href="https://delulu-ui.com/de/c/command-launcher"><img src="../media/command-launcher.gif" width="274" alt="Command Launcher"></a><a
+  href="https://delulu-ui.com/de/c/loaf-cut"><img src="../media/loaf-cut.gif" width="274" alt="Loaf Cut"></a><a
   href="https://delulu-ui.com/de/c/vital-signs"><img src="../media/vital-signs.gif" width="274" alt="Vital Signs"></a><a
   href="https://delulu-ui.com/de/c/bracket-run"><img src="../media/bracket-run.gif" width="274" alt="Bracket Run"></a><a
-  href="https://delulu-ui.com/de/c/card-ink"><img src="../media/card-ink.gif" width="274" alt="Card Ink"></a><a
   href="https://delulu-ui.com/de/c/pin-drop"><img src="../media/pin-drop.gif" width="274" alt="Pin Drop"></a><a
   href="https://delulu-ui.com/de/c/year-swell"><img src="../media/year-swell.gif" width="274" alt="Year Swell"></a><a
   href="https://delulu-ui.com/de/c/action-approval-inbox"><img src="../media/action-approval-inbox.gif" width="274" alt="Action Approval Inbox"></a><a
-  href="https://delulu-ui.com/de/c/slide-away"><img src="../media/slide-away.gif" width="274" alt="Slide Away"></a><a
-  href="https://delulu-ui.com/de/c/torn-receipt"><img src="../media/torn-receipt.gif" width="274" alt="Torn Receipt"></a><a
-  href="https://delulu-ui.com/de/c/merge-kind"><img src="../media/merge-kind.gif" width="274" alt="Merge Kind"></a></p>
+  href="https://delulu-ui.com/de/c/slide-away"><img src="../media/slide-away.gif" width="274" alt="Slide Away"></a></p>
 
 ## Installation
 
@@ -60,12 +63,12 @@ Ersetze `pocket-wallet` durch einen beliebigen Dateinamen aus [components](../co
 
 | Kategorie | Anzahl | Zum Beispiel |
 | --- | ---: | --- |
-| [Daten](https://delulu-ui.com/de#data-display) | 39 | Git-Graph, Ausgabenfluss, Tabelle mit Sammelaktionen, Jahres-Heatmap, Kanban, Musikplayer |
-| [Eingaben](https://delulu-ui.com/de#form-inputs) | 33 | Tastenkürzel aufnehmen, Tagesplaner, Farbkreis, Adresssuche, Zeitraum, Kreditkarte |
+| [Daten](https://delulu-ui.com/de#data-display) | 41 | Git-Graph, Ausgabenfluss, Tabelle mit Sammelaktionen, Jahres-Heatmap, Kanban, Musikplayer, A/B-Test |
+| [Eingaben](https://delulu-ui.com/de#form-inputs) | 36 | Tastenkürzel aufnehmen, Tagesplaner, Farbkreis, Adresssuche, Zeitraum, Kreditkarte, Wecker |
 | [Steuerung](https://delulu-ui.com/de#selection-controls) | 22 | Wallet, Sitzplan, Preisspanne, Checkliste, Filter, Benachrichtigungen einstellen |
-| [Agenten](https://delulu-ui.com/de#ai-agents) | 18 | Ablauf auf der Zeitachse, Freigaben, Prompt-Feld, Tool-Aufrufe, Kontextanzeige, Antwort mit Quellen |
-| [Feedback](https://delulu-ui.com/de#feedback) | 14 | Eingehender Anruf, Toasts, Einrichtungsschritte, Bewertung, Lade-Skelett, leerer Zustand |
-| [Aktionen](https://delulu-ui.com/de#actions) | 14 | Merge-Button, Reaktionen, Befehl kopieren, Halten zum Bestätigen, Farbpalette, Upvote |
+| [Agenten](https://delulu-ui.com/de#ai-agents) | 20 | Ablauf auf der Zeitachse, Freigaben, Prompt-Feld, Tool-Aufrufe, Kontextanzeige, Antwort mit Quellen, Werkzeugzugriff |
+| [Feedback](https://delulu-ui.com/de#feedback) | 16 | Eingehender Anruf, Toasts, Einrichtungsschritte, Bewertung, Lade-Skelett, leerer Zustand, Zufallsauswahl |
+| [Aktionen](https://delulu-ui.com/de#actions) | 15 | Merge-Button, Reaktionen, Befehl kopieren, Halten zum Bestätigen, Farbpalette, Upvote, Tickets |
 | [Navigation](https://delulu-ui.com/de#navigation) | 13 | Befehlsmenü, Dock, Blättern, Workspace wechseln, Seitenleiste, Tabs |
 | [Overlays](https://delulu-ui.com/de#overlays) | 11 | Karten-Sheet, Teilen-Panel, Menüs, Dialog, Tipps, Cookie-Hinweis |
 
