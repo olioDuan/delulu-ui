@@ -71,20 +71,29 @@ export function usePull<T = void>({
   move?: (pull: Pull<T>) => void;
   end?: (pull: Pull<T>) => void;
 }) {
-  const press = useRef<{ x: number; y: number; lastX: number; lastY: number; time: number; vx: number; vy: number; moved: boolean; from: T } | null>(
-    null,
-  );
+  const press = useRef<{
+    x: number;
+    y: number;
+    lastX: number;
+    lastY: number;
+    time: number;
+    vx: number;
+    vy: number;
+    moved: boolean;
+    trusted: boolean;
+    from: T;
+  } | null>(null);
 
-  function read(event: PointerEvent<Element>) {
-    const pad = event.currentTarget.closest<HTMLElement>("[data-pad]") ?? (event.currentTarget as HTMLElement);
+  function read(element: Element, x: number, y: number) {
+    const pad = element.closest<HTMLElement>("[data-pad]") ?? (element as HTMLElement);
     const box = pad.getBoundingClientRect();
     const scale = box.width / pad.offsetWidth || 1;
     const at = press.current;
     return {
-      x: (event.clientX - box.left) / scale,
-      y: (event.clientY - box.top) / scale,
-      dx: at ? (event.clientX - at.x) / scale : 0,
-      dy: at ? (event.clientY - at.y) / scale : 0,
+      x: (x - box.left) / scale,
+      y: (y - box.top) / scale,
+      dx: at ? (x - at.x) / scale : 0,
+      dy: at ? (y - at.y) / scale : 0,
       vx: (at?.vx ?? 0) / scale,
       vy: (at?.vy ?? 0) / scale,
       moved: at?.moved ?? false,
@@ -92,9 +101,10 @@ export function usePull<T = void>({
   }
   function finish(event: PointerEvent<Element>) {
     const at = press.current;
-    if (!at) return;
+    if (!at || at.trusted !== event.isTrusted) return;
     if (event.timeStamp - at.time > 90) at.vx = at.vy = 0;
-    const pull = read(event);
+    const up = event.type === "pointerup";
+    const pull = read(event.currentTarget, up ? event.clientX : at.lastX, up ? event.clientY : at.lastY);
     press.current = null;
     end?.({ ...pull, from: at.from });
   }
@@ -102,7 +112,7 @@ export function usePull<T = void>({
     onPointerDown(event: PointerEvent<Element>) {
       if (event.button !== 0) return;
       if (event.isTrusted) event.currentTarget.setPointerCapture(event.pointerId);
-      const from = start?.(read(event)) as T;
+      const from = start?.(read(event.currentTarget, event.clientX, event.clientY)) as T;
       press.current = {
         x: event.clientX,
         y: event.clientY,
@@ -112,12 +122,14 @@ export function usePull<T = void>({
         vx: 0,
         vy: 0,
         moved: false,
+        trusted: event.isTrusted,
         from,
       };
     },
     onPointerMove(event: PointerEvent<Element>) {
       const at = press.current;
-      if (!at) return;
+      if (!at || at.trusted !== event.isTrusted) return;
+      if (event.isTrusted && !event.buttons) return finish(event);
       const dt = Math.max(1, event.timeStamp - at.time) / 1000;
       at.vx = lerp(at.vx, (event.clientX - at.lastX) / dt, 0.5);
       at.vy = lerp(at.vy, (event.clientY - at.lastY) / dt, 0.5);
@@ -125,10 +137,11 @@ export function usePull<T = void>({
       at.lastY = event.clientY;
       at.time = event.timeStamp;
       if (Math.hypot(event.clientX - at.x, event.clientY - at.y) > 3) at.moved = true;
-      move?.({ ...read(event), from: at.from });
+      move?.({ ...read(event.currentTarget, event.clientX, event.clientY), from: at.from });
     },
     onPointerUp: finish,
     onPointerCancel: finish,
+    onLostPointerCapture: finish,
   };
 }
 
