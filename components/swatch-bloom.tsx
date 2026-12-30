@@ -569,7 +569,7 @@ export function SwatchBloom({ defaultValue = "D9794A", onValueChange, className 
           <motion.span
             aria-hidden
             data-code="rest"
-            className="absolute left-[64px] top-1/2 -translate-y-1/2 whitespace-nowrap text-[17px] font-semibold leading-none tracking-[0.2px] text-dl-ink-primary tabular-nums"
+            className="absolute left-[64px] top-1/2 -translate-y-1/2 whitespace-nowrap text-[17px] font-semibold leading-none tracking-[0.2px] text-dl-ink-primary"
             style={{ opacity: restCodeOpacity }}
           >
             <RollHex hex={hex} reduced={reduced} />
@@ -584,7 +584,7 @@ export function SwatchBloom({ defaultValue = "D9794A", onValueChange, className 
       >
         <span
           data-code="open"
-          className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[20px] font-semibold leading-none tracking-[0.3px] text-dl-ink-primary tabular-nums"
+          className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[20px] font-semibold leading-none tracking-[0.3px] text-dl-ink-primary"
         >
           <RollHex hex={hex} reduced={reduced} />
         </span>

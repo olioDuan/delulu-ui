@@ -50,7 +50,7 @@ function RollChar({ ch, reduced }: { ch: string; reduced: boolean }) {
   }, [layers, reduced]);
 
   return (
-    <span className="inline-grid w-[0.68em] justify-items-center [overflow-y:clip]">
+    <span className="relative inline-block [overflow-y:clip]">
       {layers.map(layer => (
         <span
           key={layer.id}
@@ -58,7 +58,7 @@ function RollChar({ ch, reduced }: { ch: string; reduced: boolean }) {
             if (el) nodes.current.set(layer.id, el);
             else nodes.current.delete(layer.id);
           }}
-          className="[grid-area:1/1]"
+          className={layer.out ? "absolute inset-x-0 text-center" : "block"}
         >
           {layer.ch}
         </span>
