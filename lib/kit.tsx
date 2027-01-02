@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type KeyboardEvent,
+  type PointerEvent,
+  type RefObject,
+} from "react";
 import { cn } from "@/lib/cn";
 import { deep, hueOf } from "@/lib/hues";
 import { marble } from "@/lib/marble";
 
 export const SPRING = { type: "spring", visualDuration: 0.42, bounce: 0.2 } as const;
+export const STEP = { ...SPRING, velocity: 0 } as const;
 export const BOUNCY = { type: "spring", visualDuration: 0.4, bounce: 0.42 } as const;
 
 export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -25,6 +35,20 @@ export function useOnScreen(ref: RefObject<Element | null>) {
     return () => observer.disconnect();
   }, [ref]);
   return seen;
+}
+
+export function useWidth(ref: RefObject<HTMLElement | null>, guess: number) {
+  const [width, setWidth] = useState(guess);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const measure = () => element.offsetWidth && setWidth(element.offsetWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+  return width;
 }
 
 export function useLoop(step: (dt: number, time: number) => void, on = true) {
